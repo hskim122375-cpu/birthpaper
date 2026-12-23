@@ -441,6 +441,10 @@ body[data-theme="rose"]{
   .actions .btn{min-width:190px}
 }
 
+/* 판매자 전용 스튜디오 노출 제어 */
+body:not([data-studio="1"]) #topActionBtn,
+body:not([data-studio="1"]) #makeBtn{display:none !important}
+
 /* 접근성: 모션 최소화 */
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important}
@@ -468,12 +472,12 @@ body[data-theme="rose"]{
 }
 </style>
 </head>
-<body data-theme="vintage" data-view="paper">
+<body data-theme="vintage" data-view="paper" data-studio="0">
 
 <header class="appbar">
   <div class="appbar-in">
     <span class="ab-brand">◆ GACHI <em>원</em> LIFE</span>
-    <button type="button" class="ab-btn" id="topActionBtn">제작자 스튜디오 →</button>
+    <button type="button" class="ab-btn" id="topActionBtn" hidden>제작자 스튜디오 →</button>
   </div>
 </header>
 
@@ -544,14 +548,14 @@ body[data-theme="rose"]{
       <footer class="paper-foot">
         <span>본 운세 문구는 재미·응원용입니다.</span>
         <span>입력한 내용은 서버에 저장되지 않고 링크 안에만 담깁니다.</span>
-        <span class="foot-brand">GACHI 원 LIFE</span>
+        <span class="foot-brand">맞춤 디지털 카드 · GACHI 원 LIFE (원픽앤고)</span>
       </footer>
     </article>
 
     <div class="actions" id="paperActions">
       <button type="button" class="btn paper-btn" id="printBtn">🖨️ 인쇄 / PDF 저장</button>
       <button type="button" class="btn paper-btn" id="pngBtn">🖼️ PNG 카드 저장</button>
-      <button type="button" class="btn primary wide" id="makeBtn">✨ 내 이름으로 신문 1면 만들기</button>
+      <button type="button" class="btn primary wide" id="makeBtn" hidden>✨ 내 이름으로 신문 1면 만들기</button>
     </div>
     <p class="actions-note">PNG 카드는 1080×1350 · 인쇄/PDF는 A4 세로에 맞춰 저장됩니다.</p>
   </div>
@@ -668,6 +672,24 @@ body[data-theme="rose"]{
 <script>
 (function(){
   'use strict';
+
+  /* ══════════════ 판매자 전용 스튜디오 게이트 ══════════════ */
+  function hasStudioParam(){
+    try{ return new URLSearchParams(location.search).get('studio') === '1'; }
+    catch(e){ return /[?&]studio=1(?:&|$)/.test(location.search || ''); }
+  }
+  function cleanBaseUrl(){
+    const o = location.origin;
+    if(o && o !== 'null') return o + location.pathname;
+    return location.href.split('#')[0].split('?')[0];
+  }
+  let studioEnabled = false;
+  function setStudioEnabled(on){
+    studioEnabled = !!on;
+    document.body.dataset.studio = studioEnabled ? '1' : '0';
+    if(el.topActionBtn) el.topActionBtn.hidden = !studioEnabled;
+    if(el.makeBtn) el.makeBtn.hidden = !studioEnabled;
+  }
 
   /* ══════════════ 데이터 ══════════════ */
   // 365일 탄생화 [이름, 영문, 꽃말] — 2/29는 별도 보완
@@ -1363,7 +1385,7 @@ body[data-theme="rose"]{
     if(!data) return null;
     applyData(data);
     const token = encodeData(data);
-    const base = location.href.split('#')[0];
+    const base = cleanBaseUrl();
     const url = `${base}#data=${token}`;
     try{ history.replaceState(null, '', `#data=${token}`); } catch(e){}
     el.linkOutput.value = url;
@@ -1898,6 +1920,14 @@ body[data-theme="rose"]{
     el.pngBtn.addEventListener('click', downloadPNG);
 
     window.addEventListener('hashchange', () => {
+      if(location.hash === '#studio'){
+        setStudioEnabled(true);
+        if(state.data){ state.formTheme = state.data.th; selectTheme(state.formTheme); }
+        updateDateHint();
+        updateAutoHeadlineHint();
+        showView('studio');
+        return;
+      }
       const d = readHashData();
       if(d){
         applyData(d);
@@ -1915,9 +1945,16 @@ body[data-theme="rose"]{
 
     const fromHash = readHashData();
     const initial = fromHash || normalizeData(DEFAULT_DATA);
+    const studioParam = hasStudioParam();
+    const studioHash = location.hash === '#studio';
+    setStudioEnabled(studioParam || studioHash);
     state.formTheme = initial.th;
     applyData(initial);
-    showView('paper', {keepTheme:true, noScroll:true});
+    if(studioParam || studioHash){
+      showView('studio', {noScroll:true});
+    } else {
+      showView('paper', {keepTheme:true, noScroll:true});
+    }
     if(fromHash){ document.title = `${initial.to}님의 태어난 날 신문 1면 | 탄생 특종 신보`; }
   }
 
