@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a2219">
+<meta name="description" content="이름과 생일만 넣으면 진짜 옛날 신문 1면처럼 완성되는 '태어난 날 신문' 타임캡슐 선물 카드. 탄생화·꽃말, 2027 정미년 운세 사설, 살아온 날 기록까지 링크 하나로 보내세요. GACHI 원 LIFE.">
+<meta property="og:title" content="📰 태어난 날 신문 1면 — 탄생 특종 신보 | GACHI 원 LIFE">
+<meta property="og:description" content="[속보] 그날의 주인공이 탄생했습니다! 이름과 생일만 넣고 링크로 보내는 추억의 신문 1면.">
+<title>탄생 특종 신보 — 태어난 날 신문 1면 | GACHI 원 LIFE</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --serif:"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --maxw:1060px;
+}
+body{
+  margin:0; min-height:100vh; font-family:var(--sans); font-size:15px; line-height:1.6;
+  color:var(--ink); background-color:var(--desk-1); overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; color-scheme:light;
+  background-image:
+    radial-gradient(900px 620px at 12% -4%, rgba(255,228,180,.12), transparent 62%),
+    radial-gradient(900px 700px at 88% 104%, rgba(0,0,0,.38), transparent 62%),
+    repeating-linear-gradient(91deg, rgba(255,255,255,.016) 0 2px, transparent 2px 10px),
+    linear-gradient(160deg, var(--desk-2) 0%, var(--desk-1) 46%, var(--desk-3) 100%);
+  background-attachment:fixed;
+
+  /* 빈티지 미색 (기본) */
+  --paper:#F5EEDB; --paper-2:#E7D9B8; --ink:#1D1B18; --ink-soft:#4B4337; --ink-faint:#7D705B;
+  --rule:rgba(29,27,24,.34); --rule-strong:#1D1B18;
+  --accent:#94321F; --accent-2:#B4552F; --accent-soft:#E7CFAF;
+  --leaf:#55613F; --leaf-2:#7C8B5F; --petal:#FFFBF0;
+  --desk-1:#2A2219; --desk-2:#3E3123; --desk-3:#1B1510;
+  --panel:#F7F0DE; --panel-border:rgba(29,27,24,.22); --chip:rgba(29,27,24,.07);
+  --appbar-bg:rgba(27,21,15,.88); --appbar-ink:#F1E7D0;
+  --btn-primary-bg:#94321F; --btn-primary-ink:#FBF4E3;
+  --toast-bg:#1D1B18; --toast-ink:#F5EEDB;
+  --vignette:rgba(120,85,35,.24); --spec-1:rgba(90,65,25,.07); --spec-2:rgba(255,255,255,.4);
+}
+body[data-theme="mono"]{
+  --paper:#F5F4EF; --paper-2:#E2E0D8; --ink:#121212; --ink-soft:#444; --ink-faint:#777;
+  --rule:rgba(18,18,18,.3); --rule-strong:#121212;
+  --accent:#121212; --accent-2:#3B3B3B; --accent-soft:#DAD8CF;
+  --leaf:#3C3C3C; --leaf-2:#6E6E6E; --petal:#FFFFFF;
+  --desk-1:#181818; --desk-2:#2C2C2C; --desk-3:#0D0D0D;
+  --panel:#F5F4EF; --panel-border:rgba(18,18,18,.25); --chip:rgba(18,18,18,.07);
+  --appbar-bg:rgba(10,10,10,.9); --appbar-ink:#F3F1E8;
+  --btn-primary-bg:#121212; --btn-primary-ink:#F5F4EF;
+  --toast-bg:#121212; --toast-ink:#F5F4EF;
+  --vignette:rgba(0,0,0,.2); --spec-1:rgba(0,0,0,.05); --spec-2:rgba(255,255,255,.45);
+}
+body[data-theme="rose"]{
+  --paper:#FBF0EC; --paper-2:#F0DAD4; --ink:#2B181D; --ink-soft:#5F3F47; --ink-faint:#8C6B73;
+  --rule:rgba(43,24,29,.3); --rule-strong:#2B181D;
+  --accent:#A2264B; --accent-2:#C9506F; --accent-soft:#F0CCD5;
+  --leaf:#5B6B4A; --leaf-2:#87966F; --petal:#FFF9F5;
+  --desk-1:#34202A; --desk-2:#4A2B37; --desk-3:#20121A;
+  --panel:#FDF5F2; --panel-border:rgba(43,24,29,.2); --chip:rgba(162,38,75,.08);
+  --appbar-bg:rgba(30,17,24,.9); --appbar-ink:#F8E7E6;
+  --btn-primary-bg:#A2264B; --btn-primary-ink:#FFF5F2;
+  --toast-bg:#2B181D; --toast-ink:#FBF0EC;
+  --vignette:rgba(140,60,80,.2); --spec-1:rgba(120,40,60,.06); --spec-2:rgba(255,255,255,.5);
+}
+
+/* ── appbar ───────────────────────────── */
+.appbar{
+  position:sticky; top:0; z-index:30;
+  background:var(--appbar-bg); color:var(--appbar-ink);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.appbar-in{
+  max-width:var(--maxw); margin:0 auto; height:48px; padding:0 14px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.ab-brand{font-family:var(--sans); font-weight:800; font-size:14px; letter-spacing:.06em; white-space:nowrap;}
+.ab-brand em{font-style:normal; color:#E2B36A}
+.ab-btn{
+  font-family:var(--sans); font-size:12.5px; font-weight:700; color:var(--appbar-ink);
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22);
+  padding:7px 11px; border-radius:999px; cursor:pointer; white-space:nowrap;
+}
+.ab-btn:hover{background:rgba(255,255,255,.16)}
+
+/* ── paper ────────────────────────────── */
+.view{display:block}
+.paper-wrap{max-width:var(--maxw); margin:0 auto; padding:10px 10px 0}
+.paper{
+  position:relative; width:100%; margin:0 auto;
+  color:var(--ink); font-family:var(--serif);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 14% 4%, rgba(255,255,255,.55), transparent 52%),
+    radial-gradient(100% 70% at 88% 98%, var(--paper-2), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(70,52,22,.028) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(70,52,22,.02) 0 1px, transparent 1px 4px);
+  border:3px solid var(--rule-strong);
+  padding:16px 14px 14px;
+  box-shadow:0 26px 60px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.28), inset 0 0 70px rgba(120,88,40,.13);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  overflow:hidden;
+}
+.paper::before{
+  content:""; position:absolute; inset:4px; border:1px solid var(--rule-strong);
+  pointer-events:none; opacity:.85;
+}
+.paper::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg, transparent 49.7%, rgba(80,55,20,.06) 50%, transparent 50.3%);
+  mix-blend-mode:multiply; opacity:.6;
+}
+.paper > *{position:relative; z-index:1}
+
+.dateline{
+  display:flex; justify-content:space-between; align-items:baseline; gap:6px;
+  font-size:11px; line-height:1.3; color:var(--ink-soft); letter-spacing:.01em;
+  padding:0 2px 5px; font-weight:500;
+}
+.dl-left{font-weight:800; color:var(--ink); white-space:nowrap}
+.dl-mid{text-align:center; font-weight:700; color:var(--ink); white-space:nowrap}
+.dl-right{white-space:nowrap; text-align:right}
+
+.rule{background:var(--rule-strong); height:1px; width:100%}
+.rule-thick{height:3px}
+.rule-thin{height:1px; opacity:.8}
+.rule-thick + .rule-thin{margin-top:2px}
+.rule-double{height:5px; background:transparent; border-top:2px solid var(--rule-strong); border-bottom:1px solid var(--rule-strong)}
+
+.masthead{
+  display:grid; grid-template-columns:1fr; align-items:center; gap:6px;
+  padding:7px 2px 7px; text-align:center;
+}
+.mast-side{display:none; font-size:10px; line-height:1.35; color:var(--ink-soft)}
+.mast-side span{font-size:9px; letter-spacing:.2em; color:var(--ink-faint)}
+.mast-side strong{font-size:11px; letter-spacing:.06em; color:var(--ink)}
+.mast-center{min-width:0}
+.mast-title{
+  margin:0; font-family:var(--serif); font-weight:900;
+  font-size:clamp(40px, 12.4vw, 62px); line-height:1.02; letter-spacing:-.01em;
+  color:var(--ink); white-space:nowrap;
+}
+.mast-sub{
+  margin:4px 0 0; font-family:var(--serif); font-weight:600;
+  font-size:10.5px; letter-spacing:.34em; color:var(--ink-soft); text-indent:.34em;
+}
+
+.hero{padding:9px 2px 8px; text-align:center}
+.hero-kicker{
+  margin:0 0 5px; font-size:10.5px; font-weight:700; letter-spacing:.18em; color:var(--accent);
+}
+.headline{
+  margin:0; font-family:var(--serif); font-weight:900;
+  font-size:clamp(25px, 7vw, 38px); line-height:1.22; letter-spacing:-.015em;
+  color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;
+}
+.headline .hl-tag{color:var(--accent)}
+.deck{
+  margin:7px auto 0; max-width:660px; font-size:12.5px; line-height:1.62;
+  color:var(--ink-soft); word-break:keep-all; font-weight:500;
+}
+
+.columns{display:grid; grid-template-columns:1fr; padding:0}
+.col{min-width:0; padding:11px 2px 12px}
+.col + .col{border-top:1px solid var(--rule)}
+.kicker{
+  margin:0; font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--accent);
+}
+.flower-art{max-width:216px; margin:5px auto 2px; line-height:0}
+.flower-art svg{display:block; width:100%; height:auto}
+.col-title{
+  margin:5px 0 0; font-family:var(--serif); font-weight:900; font-size:18px;
+  line-height:1.28; letter-spacing:-.01em; word-break:keep-all;
+}
+.flower-name{
+  margin:4px 0 0; font-family:var(--serif); font-weight:900; font-size:22px;
+  line-height:1.25; color:var(--accent); word-break:keep-all;
+}
+.flower-eng{margin:1px 0 0; font-size:10.5px; font-style:italic; letter-spacing:.04em; color:var(--ink-faint)}
+.flower-meaning{margin:4px 0 0; font-size:13px; color:var(--ink-soft)}
+.flower-meaning strong{color:var(--ink); font-size:15px}
+.article-text{
+  margin:6px 0 0; font-size:13px; line-height:1.7; color:var(--ink-soft);
+  word-break:keep-all; text-align:left;
+}
+.col-fortune .article-text{font-size:13px; line-height:1.74}
+.dropcap::first-letter{
+  float:left; padding:2px 5px 0 0; font-family:var(--serif); font-weight:900;
+  font-size:38px; line-height:.95; color:var(--accent);
+}
+.disclaimer{margin:7px 0 0; font-size:10px; color:var(--ink-faint); letter-spacing:.02em}
+
+.record-list{margin:5px 0 0; padding:0}
+.record-list .row{
+  margin:0; padding:4px 0 5px; border-bottom:1px dotted var(--rule);
+}
+.record-list .row:last-child{border-bottom:none}
+.record-list dt{
+  font-size:9.5px; letter-spacing:.1em; color:var(--ink-faint); font-weight:600; margin:0;
+}
+.record-list dd{
+  margin:1px 0 0; font-size:13.5px; font-weight:800; line-height:1.36; color:var(--ink);
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.record-list .row.alive dd{font-size:15.5px; color:var(--accent)}
+.record-list .row.record dd{font-size:11.5px; font-weight:700; line-height:1.48}
+.record-list dd .sub{font-size:10.5px; font-weight:500; color:var(--ink-soft)}
+.record-note{
+  margin:6px 0 0; font-size:10px; line-height:1.55; color:var(--ink-faint);
+  word-break:keep-all;
+}
+
+.adbox{
+  position:relative; margin:13px 2px 9px; padding:15px 10px 9px;
+  border:2.5px solid var(--rule-strong); text-align:center;
+}
+.adbox::before{content:""; position:absolute; inset:4px; border:1px solid var(--rule-strong); pointer-events:none; opacity:.9}
+.ad-label{
+  position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+  background:var(--paper); padding:0 9px; font-size:10px; font-weight:800;
+  letter-spacing:.16em; color:var(--accent); white-space:nowrap; line-height:1.5;
+}
+.ad-from{
+  margin:3px 0 2px; font-size:13px; font-weight:800; letter-spacing:.06em; color:var(--ink-soft);
+}
+.ad-quote{
+  margin:0 auto; max-width:700px; font-family:var(--serif); font-weight:900;
+  font-size:clamp(15.5px, 4.4vw, 22px); line-height:1.52; color:var(--ink);
+  word-break:keep-all; overflow-wrap:anywhere; quotes:none;
+}
+.ad-foot{margin:7px 0 0; font-size:9.5px; letter-spacing:.14em; color:var(--ink-faint)}
+
+.paper-foot{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:1px 10px;
+  padding:8px 2px 0; text-align:center; font-size:9.5px; line-height:1.5;
+  color:var(--ink-faint); letter-spacing:.01em;
+}
+.foot-brand{font-weight:800; color:var(--ink-soft)}
+
+/* ── action buttons ───────────────────── */
+.actions{
+  max-width:var(--maxw); margin:12px auto 0; padding:0 2px;
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.actions .wide{grid-column:1 / -1}
+.actions-note{
+  margin:8px 0 26px; text-align:center; font-family:var(--sans);
+  font-size:11px; color:rgba(246,236,216,.62); letter-spacing:.01em;
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-family:var(--sans); font-size:14px; font-weight:800; line-height:1.25;
+  padding:12px 12px; border-radius:5px; cursor:pointer; text-align:center;
+  color:var(--btn-fg, var(--ink));
+  background:var(--btn-bg, rgba(255,255,255,.4));
+  border:1.5px solid var(--btn-bd, var(--ink));
+  transition:transform .12s ease, background .15s ease, box-shadow .15s ease, opacity .15s;
+  word-break:keep-all;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.55; cursor:default; transform:none}
+.btn.primary{
+  --btn-bg:var(--btn-primary-bg); --btn-fg:var(--btn-primary-ink); --btn-bd:var(--btn-primary-bg);
+  box-shadow:0 8px 22px rgba(0,0,0,.26);
+}
+.paper-btn{--btn-bg:var(--paper); --btn-fg:var(--ink); --btn-bd:var(--ink)}
+.btn.small{padding:8px 12px; font-size:12.5px}
+
+/* ── studio ───────────────────────────── */
+.studio-wrap{max-width:620px; margin:0 auto; padding:10px 10px 44px}
+.sheet{
+  position:relative; background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 12% 2%, rgba(255,255,255,.5), transparent 55%),
+    radial-gradient(100% 60% at 90% 100%, var(--paper-2), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(70,52,22,.026) 0 1px, transparent 1px 3px);
+  color:var(--ink); border:1px solid rgba(60,45,20,.3);
+  box-shadow:0 24px 56px rgba(0,0,0,.46), inset 0 0 60px rgba(120,88,40,.1);
+  padding:16px 16px 22px;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.back-link{
+  display:inline-flex; align-items:center; gap:4px; margin:0 0 10px;
+  background:transparent; border:1px solid var(--rule); color:var(--ink-soft);
+  font-family:var(--sans); font-size:12px; font-weight:700; padding:5px 10px;
+  border-radius:999px; cursor:pointer;
+}
+.back-link:hover{background:var(--chip)}
+.studio-head{padding-bottom:10px; border-bottom:1px solid var(--rule); margin-bottom:12px}
+.studio-head .kicker{font-size:10.5px}
+.studio-head h1{
+  margin:6px 0 0; font-family:var(--serif); font-weight:900;
+  font-size:clamp(23px, 6.4vw, 32px); line-height:1.24; letter-spacing:-.015em; word-break:keep-all;
+}
+.studio-head .lead{margin:7px 0 0; font-family:var(--serif); font-size:12.5px; line-height:1.65; color:var(--ink-soft); word-break:keep-all}
+.studio-head .lead strong{color:var(--accent)}
+
+.fgroup{padding:10px 0 3px; border-bottom:1px dotted var(--rule)}
+.fgroup:last-of-type{border-bottom:none}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.field{margin-bottom:9px; min-width:0}
+.field label, .flabel{
+  display:block; font-family:var(--sans); font-size:12px; font-weight:800;
+  color:var(--ink-soft); letter-spacing:.02em; margin:0 0 5px;
+}
+.field label .opt, .flabel em{
+  font-style:normal; font-weight:700; font-size:10.5px; color:var(--ink-faint);
+  margin-left:4px; letter-spacing:0;
+}
+.field input[type="text"], .field input[type="date"], .field select, .field textarea{
+  width:100%; font-family:var(--serif); font-size:15.5px; font-weight:600; color:var(--ink);
+  background:rgba(255,255,255,.55); border:1.5px solid var(--rule);
+  border-radius:5px; padding:9px 10px; line-height:1.4; outline:none;
+  min-height:42px;
+}
+.field textarea{resize:vertical; line-height:1.6; font-size:14.5px}
+.field input::placeholder, .field textarea::placeholder{color:var(--ink-faint); font-weight:500; opacity:.85}
+.field input:focus, .field select:focus, .field textarea:focus{
+  border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  background:rgba(255,255,255,.78);
+}
+.hint{margin:5px 0 0; font-family:var(--sans); font-size:11px; line-height:1.55; color:var(--ink-soft); word-break:keep-all}
+.hint strong{color:var(--accent)}
+
+.theme-row{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+.theme-opt{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:8px 4px 7px; border-radius:6px; border:1.5px solid var(--rule);
+  background:rgba(255,255,255,.4); color:var(--ink); cursor:pointer; font-family:var(--sans);
+  text-align:center;
+}
+.theme-opt .sw{
+  width:30px; height:30px; border-radius:50%; border:1.5px solid var(--ink);
+  margin-bottom:3px; position:relative; overflow:hidden;
+}
+.sw-vintage{background:linear-gradient(135deg,#F5EEDB 0 58%,#1D1B18 58% 68%,#94321F 68% 100%)}
+.sw-mono{background:linear-gradient(135deg,#F5F4EF 0 58%,#121212 58% 68%,#6E6E6E 68% 100%)}
+.sw-rose{background:linear-gradient(135deg,#FBF0EC 0 58%,#2B181D 58% 68%,#A2264B 68% 100%)}
+.theme-opt .tname{font-size:12px; font-weight:800; letter-spacing:-.01em}
+.theme-opt .tsub{font-size:9.5px; color:var(--ink-faint); line-height:1.3}
+.theme-opt[aria-pressed="true"]{
+  border-color:var(--accent); background:rgba(255,255,255,.82);
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.seg{display:inline-flex; padding:3px; gap:3px; border-radius:7px; background:var(--chip); margin-bottom:8px}
+.seg-btn{
+  border:none; background:transparent; font-family:var(--sans); font-size:12.5px; font-weight:800;
+  color:var(--ink-soft); padding:6px 14px; border-radius:5px; cursor:pointer;
+}
+.seg-btn.is-on{background:var(--accent); color:var(--btn-primary-ink); box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.md-row{display:flex; align-items:center; gap:6px}
+.md-row select{width:auto; flex:0 0 96px}
+.md-row .unit{font-family:var(--serif); font-size:13px; font-weight:700; color:var(--ink-soft)}
+.full-row input[type="date"]{width:100%; font-family:var(--serif)}
+
+.btn-row{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+.btn-row .big{padding:13px 12px; font-size:14.5px}
+#previewBtn{grid-column:1 / -1}
+#printBtn2{grid-column:1 / -1}
+.link-box{
+  margin-top:11px; padding:10px 10px 8px; border:1.5px dashed var(--accent);
+  border-radius:6px; background:rgba(255,255,255,.5);
+}
+.link-title{margin:0 0 6px; font-family:var(--sans); font-size:12.5px; font-weight:800; color:var(--ink)}
+.link-row{display:flex; gap:6px}
+.link-row input{
+  flex:1 1 auto; min-width:0; font-family:var(--sans); font-size:11.5px; color:var(--ink);
+  border:1px solid var(--rule); border-radius:5px; padding:8px; background:rgba(255,255,255,.75);
+}
+.link-status{margin:5px 0 0; font-family:var(--sans); font-size:11.5px; font-weight:700; color:var(--accent); min-height:1em}
+.tips{
+  margin-top:14px; padding:10px 12px; border-left:3px solid var(--accent);
+  background:var(--chip); font-family:var(--serif); font-size:12px; line-height:1.6;
+  color:var(--ink-soft); word-break:keep-all;
+}
+.tips p{margin:0}
+.tip-kicker{font-family:var(--sans); font-size:11px; font-weight:800; color:var(--accent); margin-bottom:2px !important}
+
+/* toast */
+.toast{
+  position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+  z-index:60; max-width:92vw; padding:10px 16px; border-radius:999px;
+  background:var(--toast-bg); color:var(--toast-ink);
+  font-family:var(--sans); font-size:12.5px; font-weight:700; line-height:1.4;
+  text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.4);
+  animation:toastIn .22s ease-out;
+}
+@keyframes toastIn{from{opacity:0; transform:translate(-50%, 8px)} to{opacity:1; transform:translate(-50%, 0)}}
+
+/* ── responsive ───────────────────────── */
+@media (min-width: 560px){
+  .paper{padding:18px 20px 16px}
+  .masthead{grid-template-columns:92px 1fr 92px}
+  .mast-side{display:flex; flex-direction:column; gap:1px; border:1px solid var(--rule-strong); padding:5px 2px; text-align:center}
+  .mast-title{font-size:clamp(46px, 8.4vw, 64px)}
+  .mast-sub{font-size:11px}
+  .dateline{font-size:11.5px}
+  .flower-art{max-width:220px}
+  .columns{grid-template-columns:1.02fr 1.08fr 1fr}
+  .col{padding:12px 14px 12px}
+  .col + .col{border-top:none; border-left:1px solid var(--rule)}
+  .col:first-child{padding-left:2px}
+  .col:last-child{padding-right:2px}
+  .col-title{font-size:17px}
+  .article-text{font-size:12px; line-height:1.66}
+  .col-fortune .article-text{font-size:12px; line-height:1.68}
+  .flower-name{font-size:20px}
+}
+@media (min-width: 900px){
+  .paper-wrap{padding:12px 14px 0}
+  .paper{padding:18px 28px 14px}
+  .masthead{grid-template-columns:110px 1fr 110px; padding:6px 2px}
+  .mast-title{font-size:64px}
+  .mast-sub{font-size:11.5px; margin-top:2px}
+  .hero{padding:8px 2px 7px}
+  .headline{font-size:38px}
+  .deck{font-size:13px; margin-top:5px}
+  .columns{grid-template-columns:1.04fr 1.1fr 1fr}
+  .col{padding:11px 16px 10px}
+  .flower-art{max-width:214px; margin:3px auto 1px}
+  .col-title{font-size:18px; margin-top:4px}
+  .flower-name{font-size:21px; margin-top:3px}
+  .article-text{font-size:12.5px; line-height:1.64}
+  .col-fortune .article-text{font-size:12.5px; line-height:1.68}
+  .record-list .row{padding:3px 0 4px}
+  .record-list dd{font-size:13.5px}
+  .adbox{margin:11px 2px 8px; padding:13px 10px 7px}
+  .ad-quote{font-size:21px}
+  .ad-from{font-size:13px}
+  .paper-foot{font-size:9.5px; padding-top:6px}
+  .btn-row{grid-template-columns:1fr 1fr}
+  #previewBtn{grid-column:1 / 2}
+  #printBtn2{grid-column:2 / 3}
+  #makeLinkBtn{grid-column:1 / -1; grid-row:2}
+  .actions{display:flex; justify-content:center; gap:10px; margin-top:22px}
+  .actions .wide{grid-column:auto}
+  .actions .btn{min-width:190px}
+}
+
+/* 접근성: 모션 최소화 */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+
+/* ── print ────────────────────────────── */
+@page{size:A4 portrait; margin:7mm}
+@media print{
+  body{background:#fff !important; background-image:none !important; overflow:visible !important}
+  .appbar,.actions,.actions-note,.toast,.back-link{display:none !important}
+  #studioView{display:none !important}
+  #paperView{display:block !important}
+  .paper-wrap{max-width:none; padding:0; margin:0}
+  .paper{
+    border:3px solid var(--rule-strong) !important;
+    box-shadow:none !important; width:100%; padding:8mm 8mm 6mm;
+    font-size:12px;
+  }
+  .columns{display:grid !important; grid-template-columns:1.04fr 1.1fr 1fr !important}
+  .col{padding:10px 12px !important}
+  .col + .col{border-top:none !important; border-left:1px solid var(--rule) !important}
+  .flower-art{max-width:180px !important}
+  .ad-quote{font-size:18px !important}
+}
+</style>
+</head>
+<body data-theme="vintage" data-view="paper">
+
+<header class="appbar">
+  <div class="appbar-in">
+    <span class="ab-brand">◆ GACHI <em>원</em> LIFE</span>
+    <button type="button" class="ab-btn" id="topActionBtn">제작자 스튜디오 →</button>
+  </div>
+</header>
+
+<!-- ═══════════ 1면 (신문 카드) ═══════════ -->
+<main id="paperView" class="view">
+  <div class="paper-wrap">
+    <article class="paper" id="paper" aria-label="탄생 특종 신보 1면">
+      <div class="dateline">
+        <span class="dl-left" id="issueNo">제1226호</span>
+        <span class="dl-mid" id="issueKind">12월 26일 특별판</span>
+        <span class="dl-right" id="ddayChip">다음 생일 · D-3</span>
+      </div>
+      <div class="rule rule-thick"></div>
+
+      <header class="masthead">
+        <div class="mast-side left"><span>창간</span><strong>특집호</strong></div>
+        <div class="mast-center">
+          <h1 class="mast-title">탄생 특종 신보</h1>
+          <p class="mast-sub">SPECIAL BIRTH EDITION</p>
+        </div>
+        <div class="mast-side right"><span>발행</span><strong>사랑신문사</strong></div>
+      </header>
+      <div class="rule rule-thick"></div>
+      <div class="rule rule-thin"></div>
+
+      <section class="hero">
+        <p class="hero-kicker">— 오늘의 특종 · 호외 —</p>
+        <h2 class="headline" id="headline">[속보] 12월 26일의 주인공, 승아님 탄생!</h2>
+        <p class="deck" id="deck"></p>
+      </section>
+      <div class="rule rule-thin"></div>
+
+      <section class="columns" id="columns">
+        <article class="col col-flower">
+          <p class="kicker">1면 톱 · 탄생화</p>
+          <div class="flower-art" id="flowerArt" aria-hidden="true"></div>
+          <h3 class="col-title">탄생화 &amp; 꽃말</h3>
+          <p class="flower-name" id="flowerName">크리스마스 로즈</p>
+          <p class="flower-eng" id="flowerEng">Christmas Rose</p>
+          <p class="flower-meaning">꽃말 · <strong id="flowerMeaning">추억</strong></p>
+          <p class="article-text" id="flowerArticle"></p>
+        </article>
+
+        <article class="col col-fortune">
+          <p class="kicker">특집 사설 · 2027 정미년</p>
+          <h3 class="col-title" id="fortuneTitle">2027 정미년 특별 운세 사설</h3>
+          <p class="article-text dropcap" id="fortuneBody"></p>
+          <p class="disclaimer">※ 재미·응원용 운세입니다</p>
+        </article>
+
+        <article class="col col-record">
+          <p class="kicker">호적초본 · 인생 기록</p>
+          <h3 class="col-title" id="recordTitle">승아님 인생 기록</h3>
+          <dl class="record-list" id="recordList"></dl>
+          <p class="record-note" id="recordNote"></p>
+        </article>
+      </section>
+      <div class="rule rule-double"></div>
+
+      <section class="adbox" id="adBox">
+        <span class="ad-label">전면 축하 광고</span>
+        <p class="ad-from" id="adFrom">From. 혜숙</p>
+        <blockquote class="ad-quote" id="adQuote"></blockquote>
+        <p class="ad-foot">— 본 신문은 사랑으로 발행되었습니다 —</p>
+      </section>
+      <div class="rule rule-thin"></div>
+
+      <footer class="paper-foot">
+        <span>본 운세 문구는 재미·응원용입니다.</span>
+        <span>입력한 내용은 서버에 저장되지 않고 링크 안에만 담깁니다.</span>
+        <span class="foot-brand">GACHI 원 LIFE</span>
+      </footer>
+    </article>
+
+    <div class="actions" id="paperActions">
+      <button type="button" class="btn paper-btn" id="printBtn">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn paper-btn" id="pngBtn">🖼️ PNG 카드 저장</button>
+      <button type="button" class="btn primary wide" id="makeBtn">✨ 내 이름으로 신문 1면 만들기</button>
+    </div>
+    <p class="actions-note">PNG 카드는 1080×1350 · 인쇄/PDF는 A4 세로에 맞춰 저장됩니다.</p>
+  </div>
+</main>
+
+<!-- ═══════════ 제작자 스튜디오 ═══════════ -->
+<main id="studioView" class="view" hidden>
+  <div class="studio-wrap">
+    <div class="sheet">
+      <button type="button" class="back-link" id="backToPaperBtn">← 1면으로 돌아가기</button>
+
+      <header class="studio-head">
+        <p class="kicker">EDITOR'S DESK · 제작자 스튜디오</p>
+        <h1>우리 가족만의 태어난 날 신문 1면</h1>
+        <p class="lead">이름과 생일만 넣으면 15초 만에 오늘의 특종이 완성됩니다. 입력한 내용은 서버에 저장되지 않고 <strong>전용 링크 안에만</strong> 담겨요.</p>
+      </header>
+
+      <form id="studioForm" novalidate autocomplete="off">
+        <section class="fgroup">
+          <div class="row2">
+            <div class="field">
+              <label for="inTo">받는 분 이름</label>
+              <input id="inTo" type="text" maxlength="12" placeholder="승아" value="승아">
+            </div>
+            <div class="field">
+              <label for="inFrom">보내는 분 이름</label>
+              <input id="inFrom" type="text" maxlength="12" placeholder="혜숙" value="혜숙">
+            </div>
+          </div>
+        </section>
+
+        <section class="fgroup">
+          <div class="field">
+            <span class="flabel">신문 테마 <em>3종</em></span>
+            <div class="theme-row" role="group" aria-label="신문 테마">
+              <button type="button" class="theme-opt" data-theme-opt="vintage" aria-pressed="true">
+                <span class="sw sw-vintage"></span><span class="tname">빈티지 미색</span><span class="tsub">기본 · 오래된 신문지</span>
+              </button>
+              <button type="button" class="theme-opt" data-theme-opt="mono" aria-pressed="false">
+                <span class="sw sw-mono"></span><span class="tname">흑백 클래식</span><span class="tsub">잉크 한 색의 정갈함</span>
+              </button>
+              <button type="button" class="theme-opt" data-theme-opt="rose" aria-pressed="false">
+                <span class="sw sw-rose"></span><span class="tname">로즈 스페셜</span><span class="tsub">로즈빛 특별호</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="fgroup">
+          <div class="field">
+            <span class="flabel">생일 날짜</span>
+            <div class="seg" role="group" aria-label="날짜 입력 방식">
+              <button type="button" id="modeMonth" class="seg-btn is-on" aria-pressed="true">월/일만</button>
+              <button type="button" id="modeYear" class="seg-btn" aria-pressed="false">연도 포함</button>
+            </div>
+            <div id="mdRow" class="md-row">
+              <select id="inMonth" aria-label="생일 월">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option><option value="11">11</option><option value="12" selected>12</option>
+              </select>
+              <span class="unit">월</span>
+              <select id="inDay" aria-label="생일 일"></select>
+              <span class="unit">일</span>
+            </div>
+            <div id="fullRow" class="full-row" hidden>
+              <input id="inFullDate" type="date" aria-label="생년월일" value="1995-12-26" min="1900-01-01">
+              <p class="hint">예: 1975-02-03 · 연도를 넣으면 <strong>살아온 날수 · 띠 · 탄생 계절 · 그 해의 한 줄 기록</strong>이 신문에 실립니다.</p>
+            </div>
+            <p class="hint" id="dateHint"><span id="hintBirth">12월 26일생</span> · 오늘 기준 다음 생일까지 <strong id="hintDday">D-3</strong> · 출생 연도는 몰라도 괜찮아요.</p>
+          </div>
+        </section>
+
+        <section class="fgroup">
+          <div class="field">
+            <label for="inHeadline">1면 헤드라인 <span class="opt">선택</span></label>
+            <input id="inHeadline" type="text" maxlength="60" placeholder="[속보] 12월 26일의 주인공, 승아님 탄생!">
+            <p class="hint">비워 두면 위 문구가 자동으로 들어갑니다.</p>
+          </div>
+          <div class="field">
+            <label for="inAd">하단 전면 축하 광고 문구</label>
+            <textarea id="inAd" rows="2" maxlength="120">승아야, 태어나 줘서 정말 고마워! 2027년에도 건강하고 행복한 일만 가득하길 응원해.</textarea>
+          </div>
+        </section>
+
+        <div class="btn-row">
+          <button type="button" id="previewBtn" class="btn primary big">👀 미리보기</button>
+          <button type="button" id="makeLinkBtn" class="btn big">🔗 전용 링크 만들기 &amp; 복사</button>
+          <button type="button" id="printBtn2" class="btn">🖨️ 인쇄/PDF 저장</button>
+        </div>
+
+        <div id="linkBox" class="link-box" hidden>
+          <p class="link-title">✅ 전용 링크가 만들어졌어요 — 카톡·문자에 붙여 넣으세요</p>
+          <div class="link-row">
+            <input id="linkOutput" type="text" readonly aria-label="전용 링크">
+            <button type="button" id="copyLinkBtn" class="btn small">복사</button>
+          </div>
+          <p class="link-status" id="linkStatus"></p>
+          <p class="hint">링크 안에 이름·날짜·문구가 함께 담겨, 받는 분이 열면 그대로 신문 1면이 펼쳐집니다. (서버 저장 없음)</p>
+        </div>
+      </form>
+
+      <aside class="tips">
+        <p class="tip-kicker">💡 판매 팁</p>
+        <p>스마트스토어 주문이 들어오면 이름·날짜·문구만 넣고 링크 복사 → 카톡/문자로 보내면 15초 완성!</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════ 데이터 ══════════════ */
+  // 365일 탄생화 [이름, 영문, 꽃말] — 2/29는 별도 보완
+  const FLOWERS = {"1-1":["스노드롭","Snowdrop","깊은 애정"],"1-2":["노랑 수선화","Yellow Daffodil","사랑에 답하여"],"1-3":["샤프란","Saffron Crocus","후회 없는 청춘"],"1-4":["히야신스","Hyacinth","차분한 사랑"],"1-5":["노루귀","Hepatica","인내"],"1-6":["흰제비꽃","White Violet","순진무구한 사랑"],"1-7":["튤립","Tulip","실연"],"1-8":["보랏빛 제비꽃","Purple Violet","사랑"],"1-9":["노랑 제비꽃","Yellow Violet","수줍은 사랑"],"1-10":["회양목","Boxwood","참고 견뎌냄"],"1-11":["측백나무","Oriental Arborvitae","견고한 사랑"],"1-12":["알리섬","Sweet Alyssum","뛰어난 아름다움"],"1-13":["수선화","Narcissus","신비"],"1-14":["시클라멘","Cyclamen","내성적 성격"],"1-15":["가시나무","Thorn","엄격"],"1-16":["노랑 히야신스","Yellow Hyacinth","승부"],"1-17":["수영","Common Sorrel","친근한 정"],"1-18":["어저귀","Velvetleaf","억측"],"1-19":["소나무","Pine","불로장수"],"1-20":["미나리아재비","Buttercup","천진난만"],"1-21":["담쟁이덩굴","Ivy","우정"],"1-22":["이끼","Moss","모성애"],"1-23":["부들","Cattail","순종"],"1-24":["샤프란","Saffron Crocus","절도의 미"],"1-25":["점나도식물","Mouse-ear Chickweed","순진"],"1-26":["미모사","Sensitive Plant","예민한 마음"],"1-27":["마가목","Rowan","게으름을 모르는 마음"],"1-28":["검은 포플러","Black Poplar","용기"],"1-29":["이끼","Moss","모성애"],"1-30":["매시메리골드","Marsh Marigold","반드시 오고야 말 행복"],"1-31":["샤프란","Saffron Crocus","청춘의 즐거움"],"2-1":["앵초","Primrose","젊은 시절과 고뇌"],"2-2":["모과","Chinese Quince","평범"],"2-3":["황새냉이","Bittercress","그대에게 바친다"],"2-4":["빨간 앵초","Red Primrose","돌보지 않는 아름다움"],"2-5":["고사리","Fern","사랑스러움"],"2-6":["바위솔","Rock Pine","가사에 근면"],"2-7":["물망초","Forget-me-not","날 잊지 말아요"],"2-8":["범의귀","Saxifrage","절실한 애정"],"2-9":["은매화","Myrtle","사랑의 속삭임"],"2-10":["서향","Winter Daphne","영광"],"2-11":["멜리사","Lemon Balm","동정"],"2-12":["쥐꼬리망초","Asian Water-willow","가련미의 극치"],"2-13":["갈풀","Reed Canary Grass","끈기"],"2-14":["카모밀레","Chamomile","역경에 굴하지 않는 강인함"],"2-15":["삼나무","Cedar","그대를 위해 살다"],"2-16":["월계수","Bay Laurel","명예"],"2-17":["야생화","Wildflower","친숙한 자연"],"2-18":["미나리아재비","Buttercup","천진난만"],"2-19":["떡갈나무","Oak","붙임성이 좋다"],"2-20":["칼미아","Mountain Laurel","커다란 희망"],"2-21":["네모필라","Baby Blue Eyes","애국심"],"2-22":["무궁화","Rose of Sharon","섬세한 아름다움"],"2-23":["살구꽃","Apricot Blossom","아가씨의 수줍음"],"2-24":["빙카","Periwinkle","즐거운 추억"],"2-25":["사향장미","Musk Rose","변덕스러운 사랑"],"2-26":["아도니스","Adonis","추억"],"2-27":["아라비아의 별","Arabian Star Flower","순수"],"2-28":["보리","Barley","일치단결"],"3-1":["수선화","Narcissus","자존"],"3-2":["미나리아재비","Buttercup","아름다운 인격"],"3-3":["자운영","Chinese Milk Vetch","나의 행복"],"3-4":["나무딸기","Raspberry","애정"],"3-5":["수레국화","Cornflower","행복함"],"3-6":["데이지","Daisy","명랑"],"3-7":["황새냉이","Bittercress","사무치는 그리움"],"3-8":["밤꽃","Chestnut Blossom","진심"],"3-9":["낙엽송","Larch","대담"],"3-10":["느릅나무","Elm","고귀함"],"3-11":["씀바귀","Ixeridium","순박함"],"3-12":["수양버들","Weeping Willow","사랑의 슬픔"],"3-13":["산옥잠화","Plantain Lily","사랑의 망각"],"3-14":["아몬드","Almond","희망"],"3-15":["당근","Carrot","죽음도 아깝지 않으리"],"3-16":["박하","Mint","미덕"],"3-17":["콩꽃","Bean Flower","반드시 오고야 말 행복"],"3-18":["아스파라거스","Asparagus","무변화"],"3-19":["치자나무","Gardenia","한없는 즐거움"],"3-20":["튤립","Tulip","영원한 애정"],"3-21":["벚꽃","Cherry Blossom","인생의 출발"],"3-22":["당아욱","Common Mallow","은혜"],"3-23":["글라디올러스","Gladiolus","정열적인 사랑"],"3-24":["캘리포니아포피","California Poppy","희망"],"3-25":["덩굴성 식물","Climbing Plant","아름다움"],"3-26":["흰 앵초","White Primrose","첫사랑"],"3-27":["칼세올라리아","Slipper Flower","도움"],"3-28":["꽃아카시아나무","Rose Acacia","품위"],"3-29":["우엉","Burdock","괴롭히지 말아요"],"3-30":["금작화","Broom","청초"],"3-31":["흑종초","Love-in-a-mist","꿈길의 애정"],"4-1":["아몬드","Almond","진실한 사랑"],"4-2":["아네모네","Anemone","기대"],"4-3":["나팔수선화","Wild Daffodil","존경"],"4-4":["빨간 아네모네","Red Anemone","그대를 사랑해"],"4-5":["무화과","Fig","풍부"],"4-6":["아도니스","Adonis","영원한 행복"],"4-7":["공작고사리","Maidenhair Fern","신명"],"4-8":["금작화","Broom","박애"],"4-9":["벚나무","Cherry","정신미"],"4-10":["빙카","Periwinkle","즐거운 추억"],"4-11":["꽃고비","Jacob’s Ladder","와 주세요"],"4-12":["복숭아꽃","Peach Blossom","사랑의 노예"],"4-13":["페르시아국화","Persian Daisy","경쟁심"],"4-14":["흰색 나팔꽃","White Morning Glory","넘치는 기쁨"],"4-15":["펜 오키드","Fen Orchid","훌륭함"],"4-16":["튤립","Tulip","아름다운 눈동자"],"4-17":["아이리스","Iris","멋진 결혼"],"4-18":["자운영","Chinese Milk Vetch","감화"],"4-19":["참제비고깔","Larkspur","청명"],"4-20":["배나무","Pear","온화한 애정"],"4-21":["수양버들","Weeping Willow","내 가슴의 슬픔"],"4-22":["과꽃","China Aster","믿음직한 사랑"],"4-23":["도라지","Balloon Flower","상냥하고 따뜻함"],"4-24":["제라늄","Geranium","결심"],"4-25":["중국패모","Thunberg Fritillary","위엄"],"4-26":["논냉이","Bittercress","불타는 애정"],"4-27":["수련","Water Lily","청순한 마음"],"4-28":["설앵초","Primrose","비할 바 없는 아름다움"],"4-29":["동백나무","Camellia","매력"],"4-30":["금사슬나무","Golden Chain Tree","슬픈 아름다움"],"5-1":["앵초","Primrose","젊은 날의 슬픔"],"5-2":["미나리아재비","Buttercup","천진난만함"],"5-3":["민들레","Dandelion","신탁"],"5-4":["딸기","Strawberry","존중과 애정"],"5-5":["은방울꽃","Lily of the Valley","섬세함"],"5-6":["비단향꽃무","Stock","영원한 아름다움"],"5-7":["딸기잎","Strawberry Leaf","사랑과 존경"],"5-8":["수련","Water Lily","청순한 마음"],"5-9":["겹벚꽃","Double Cherry Blossom","정숙, 단아함"],"5-10":["꽃창포","Japanese Water Iris","우아한 마음"],"5-11":["사과","Apple","유혹"],"5-12":["라일락","Lilac","사랑의 싹"],"5-13":["산사나무","Hawthorn","유일한 사랑"],"5-14":["매발톱꽃","Columbine","승리의 맹세"],"5-15":["물망초","Forget-me-not","진실한 사랑"],"5-16":["조팝나무","Bridal Wreath Spirea","선언"],"5-17":["노랑 튤립","Yellow Tulip","사랑의 표시"],"5-18":["흰 앵초","White Primrose","첫사랑"],"5-19":["아이리스","Iris","아름다움의 소유자"],"5-20":["괭이밥","Wood Sorrel","빛나는 마음"],"5-21":["제비고깔","Larkspur","자유"],"5-22":["귀고리꽃","Fuchsia","열렬한 마음"],"5-23":["풀의 싹","Young Grass Shoots","첫사랑의 추억"],"5-24":["헬리오트로프","Heliotrope","사랑이여 영원하라"],"5-25":["삼색제비꽃","Heart’s-ease","사랑이여 영원하라"],"5-26":["올리브나무","Olive","평화"],"5-27":["데이지","Daisy","순수한 마음"],"5-28":["박하","Mint","미덕"],"5-29":["토끼풀","White Clover","쾌활"],"5-30":["보라색 라일락","Purple Lilac","사랑의 싹"],"5-31":["무릇","Japanese Squill","강한 자제력"],"6-1":["장미","Rose","나의 마음은 그대만이 아네"],"6-2":["빨강 매발톱꽃","Red Columbine","솔직"],"6-3":["아마","Flax","감사"],"6-4":["장미","Rose","아름답게 빛나는 얼굴"],"6-5":["메리골드","Marigold","가엾은 애정"],"6-6":["노랑 붓꽃","Yellow Iris","가엾은 애정"],"6-7":["슈미트티아나","Schmidt Wormwood","사모하는 마음"],"6-8":["재스민","Jasmine","사랑스러움"],"6-9":["스위트피","Sweet Pea","우아한 추억"],"6-10":["수염패랭이꽃","Sweet William","의협심"],"6-11":["패모","Fritillary","위엄"],"6-12":["레제다 오도라타","Mignonette","매력"],"6-13":["디기탈리스","Foxglove","가슴속의 생각"],"6-14":["별꽃","Chickweed","추억"],"6-15":["카네이션","Carnation","정열"],"6-16":["투베로즈","Tuberose","위험한 쾌락"],"6-17":["토끼풀","White Clover","감화"],"6-18":["백리향","Thyme","용기"],"6-19":["장미","Rose","사랑"],"6-20":["꼬리풀","Speedwell","달성"],"6-21":["달맞이꽃","Evening Primrose","자유스러운 마음"],"6-22":["가막살나무","Viburnum","사랑은 죽음"],"6-23":["접시꽃","Hollyhock","열렬한 연애"],"6-24":["버베나","Verbena","가족의 화합"],"6-25":["나팔꽃","Morning Glory","덧없는 사랑"],"6-26":["라일락","Lilac","아름다운 맹세"],"6-27":["시계꽃","Passion Flower","성스러운 사랑"],"6-28":["제라늄","Geranium","그대가 있기에 행복이 있다"],"6-29":["빨강 제라늄","Red Geranium","그대가 있기에 사랑이 있네"],"6-30":["인동","Honeysuckle","사랑의 인연"],"7-1":["쑥부쟁이","Aster","태만"],"7-2":["금어초","Snapdragon","욕망"],"7-3":["흰색 양귀비","White Poppy","망각"],"7-4":["자목련","Lily Magnolia","자연애"],"7-5":["빅토리오라벤더","Lavender","풍부한 향기"],"7-6":["해바라기","Sunflower","애모"],"7-7":["까치밥나무","Currant","예상"],"7-8":["버드푸드","Bird’s-foot Trefoil","다시 만날 날까지"],"7-9":["아이비제라늄","Ivy Geranium","진실한 애정"],"7-10":["초롱꽃","Bellflower","감사"],"7-11":["아스포델","Asphodel","나는 당신의 것"],"7-12":["좁은잎배풍등","Japanese Nightshade","참을 수 없어"],"7-13":["잡초꽃","Weed Flowers","실제적인 사람"],"7-14":["플록스","Phlox","온화"],"7-15":["장미","Rose","사랑스러움"],"7-16":["비단향꽃무","Stock","영원한 아름다움"],"7-17":["흰색 장미","White Rose","존경"],"7-18":["이끼장미","Moss Rose","가련"],"7-19":["백부자","Korean Monkshood","아름답게 빛나다"],"7-20":["가지","Eggplant","진실"],"7-21":["노랑 장미","Yellow Rose","아름다움"],"7-22":["패랭이꽃","China Pink","사모"],"7-23":["장미","Rose","온화한 마음"],"7-24":["연령초","Trillium","그윽한 마음"],"7-25":["말오줌나무","Elder","열심"],"7-26":["향쑥","Wormwood","평화"],"7-27":["제라늄","Geranium","진실한 애정"],"7-28":["패랭이꽃","China Pink","언제나 사랑해"],"7-29":["선인장","Cactus","불타는 마음"],"7-30":["보리수","Linden","부부애"],"7-31":["호박","Pumpkin","광대함"],"8-1":["빨강 양귀비","Red Poppy","위로"],"8-2":["수레국화","Cornflower","행복"],"8-3":["수박풀","Flower-of-an-hour","아가씨의 아름다운 자태"],"8-4":["옥수수","Corn","재보"],"8-5":["에리카","Heath","고독"],"8-6":["능소화","Chinese Trumpet Creeper","명예"],"8-7":["석류","Pomegranate","원숙한 아름다움"],"8-8":["진달래","Azalea","사랑의 기쁨"],"8-9":["스타티스","Statice","인기"],"8-10":["이끼","Moss","모성애"],"8-11":["제라늄","Geranium","위안"],"8-12":["협죽도","Oleander","위험"],"8-13":["골든로드","Goldenrod","경계"],"8-14":["저먼더","Germander","경애"],"8-15":["해바라기","Sunflower","아름다운 빛"],"8-16":["타마린드","Tamarind","사치"],"8-17":["튤립나무","Tulip Tree","전원의 행복"],"8-18":["접시꽃","Hollyhock","열렬한 사랑"],"8-19":["로즈캠피언","Rose Campion","성실"],"8-20":["프리지아","Freesia","순결"],"8-21":["짚신나물","Agrimony","감사"],"8-22":["조팝나무","Spirea","노력"],"8-23":["보리수","Linden","부부애"],"8-24":["금잔화","Pot Marigold","이별의 슬픔"],"8-25":["안스리움","Anthurium","사랑에 번민하는 마음"],"8-26":["하이포시스 오리어","Hypoxis","빛을 찾다"],"8-27":["고비","Royal Fern","몽상"],"8-28":["에린지움","Sea Holly","비밀스러운 애정"],"8-29":["꽃담배","Flowering Tobacco","그대 있어 외롭지 않네"],"8-30":["저먼더","Germander","담백"],"8-31":["토끼풀","White Clover","약속"],"9-1":["호랑이꽃","Tiger Flower","나를 사랑해 주세요"],"9-2":["멕시칸아이비","Mexican Ivy","변화"],"9-3":["마거리트","Marguerite","마음속에 감춘 사랑"],"9-4":["뱀무","Avens","만족된 사랑"],"9-5":["느릅나무","Elm","믿음"],"9-6":["한련","Nasturtium","애국심"],"9-7":["오렌지","Orange Blossom","새색시의 기쁨"],"9-8":["갓","Mustard","무관심"],"9-9":["갯개미취","Sea Aster","추억"],"9-10":["과꽃","China Aster","믿는 마음"],"9-11":["알로에","Aloe","꽃도 잎새도"],"9-12":["클레마티스","Clematis","마음의 아름다움"],"9-13":["버드나무","Willow","솔직"],"9-14":["모과","Chinese Quince","유혹"],"9-15":["달리아","Dahlia","화려함"],"9-16":["용담","Gentian","정의"],"9-17":["에리카","Heath","고독"],"9-18":["지느러미엉겅퀴","Plumeless Thistle","엄격"],"9-19":["사초","Sedge","자중"],"9-20":["로즈마리","Rosemary","나를 사랑해요"],"9-21":["샤프란","Saffron Crocus","후회 없는 청춘"],"9-22":["퀘이킹그라스","Quaking Grass","흥분"],"9-23":["주목","Yew","고상함"],"9-24":["오렌지","Orange Blossom","새색시의 기쁨"],"9-25":["메귀리","Wild Oat","음악을 좋아함"],"9-26":["감","Persimmon","자연미"],"9-27":["떡갈나무","Oak","사랑은 영원히"],"9-28":["색비름","Joseph’s Coat","애정"],"9-29":["사과","Apple","명성"],"9-30":["삼나무","Cedar","웅대"],"10-1":["빨간 국화","Red Chrysanthemum","사랑"],"10-2":["살구","Apricot","아가씨의 수줍음"],"10-3":["단풍나무","Maple","자제"],"10-4":["호프","Hop","순진무구"],"10-5":["종려나무","Palm","승리"],"10-6":["개암나무","Hazel","화해"],"10-7":["전나무","Fir","고상함"],"10-8":["파슬리","Parsley","승리"],"10-9":["회향","Fennel","극찬"],"10-10":["멜론","Melon","포식"],"10-11":["부처꽃","Loosestrife","사랑의 슬픔"],"10-12":["월귤","Lingonberry","반항심"],"10-13":["조팝나무","Spirea","단정한 사랑"],"10-14":["흰색 국화","White Chrysanthemum","단정한 사랑"],"10-15":["스위트바질","Sweet Basil","좋은 희망"],"10-16":["이끼장미","Moss Rose","순진무구"],"10-17":["포도","Grape","신뢰"],"10-18":["넌출월귤","Cranberry","마음의 고통을 위로하다"],"10-19":["빨강 봉선화","Red Balsam","날 건드리지 마세요"],"10-20":["마","Yam","운명"],"10-21":["엉겅퀴","Thistle","독립"],"10-22":["벗풀","Arrowhead","신뢰"],"10-23":["흰독말풀","Thorn Apple","경애"],"10-24":["매화","Mume Blossom","고결한 마음"],"10-25":["단풍나무","Maple","염려"],"10-26":["수영","Common Sorrel","애정"],"10-27":["들장미","Wild Rose","시"],"10-28":["무궁화","Rose of Sharon","미묘한 아름다움"],"10-29":["해당화","Rugosa Rose","이끄시는 대로"],"10-30":["로벨리아","Lobelia","악의"],"10-31":["칼라","Calla Lily","열혈"],"11-1":["서양모과","Quince","유일한 사랑"],"11-2":["루피너스","Lupin","모성애"],"11-3":["브리오니아","Bryony","거절"],"11-4":["골고사리","Hart’s-tongue Fern","진실한 위안"],"11-5":["까실쑥부쟁이","Aster","공훈"],"11-6":["등골나물","Thoroughwort","주저"],"11-7":["메리골드","Marigold","이별의 슬픔"],"11-8":["동자꽃","Campion","기발한 지혜"],"11-9":["몰약의 꽃","Myrrh Flower","진실"],"11-10":["부용","Cotton Rose","섬세한 아름다움"],"11-11":["흰색 동백","White Camellia","비밀스러운 사랑"],"11-12":["레몬","Lemon","진심으로 사모함"],"11-13":["레몬버베나","Lemon Verbena","인내"],"11-14":["소나무","Pine","불로장생"],"11-15":["황금싸리","Broom","겸손"],"11-16":["크리스마스로즈","Christmas Rose","추억"],"11-17":["머위","Butterbur","공평"],"11-18":["하늘나리","Lily","장엄"],"11-19":["범의귀","Saxifrage","비밀"],"11-20":["뷰글라스","Bugloss","진실"],"11-21":["초롱꽃","Bellflower","성실"],"11-22":["매자나무","Barberry","까다로움"],"11-23":["고사리","Fern","성실"],"11-24":["가막살나무","Viburnum","죽음보다 강한 사랑"],"11-25":["개옻나무","Lacquer Tree","현명"],"11-26":["서양톱풀","Yarrow","지도력"],"11-27":["붉나무","Sumac","신앙"],"11-28":["과꽃","China Aster","추억"],"11-29":["바카리스","Baccharis","개척"],"11-30":["낙엽 마른 풀","Dry Grasses","새봄을 기다림"],"12-1":["쑥국화","Tansy","평화"],"12-2":["이끼","Moss","모성애"],"12-3":["라벤더","Lavender","기대"],"12-4":["수영","Common Sorrel","애정"],"12-5":["앰브로시아","Ragweed","행복한 연애"],"12-6":["바위취","Strawberry Saxifrage","절실한 사랑"],"12-7":["양치식물","Fern","신뢰"],"12-8":["갈대","Common Reed","깊은 애정"],"12-9":["국화","Chrysanthemum","고결"],"12-10":["빨강 동백","Red Camellia","고결한 이성"],"12-11":["까실쑥부쟁이","Aster","애국심"],"12-12":["목화","Cotton","우수"],"12-13":["자색 국화","Purple Chrysanthemum","사랑"],"12-14":["소나무","Pine","용감"],"12-15":["서향","Winter Daphne","불멸"],"12-16":["오리나무","Alder","장엄"],"12-17":["벚꽃난","Wax Plant","동감"],"12-18":["세이지","Sage","가정의 덕"],"12-19":["스노플레이크","Snowflake","아름다움"],"12-20":["파인애플","Pineapple","완전무결"],"12-21":["박하","Mint","덕"],"12-22":["백일홍","Zinnia","행복"],"12-23":["플라타너스","Plane Tree","천재"],"12-24":["겨우살이","Mistletoe","강한 인내심"],"12-25":["서양호랑가시나무","English Holly","선견지명"],"12-26":["크리스마스로즈","Christmas Rose","추억"],"12-27":["매화","Mume Blossom","맑은 마음"],"12-28":["석류","Pomegranate","원숙미"],"12-29":["꽈리","Chinese Lantern","자연미"],"12-30":["납매","Wintersweet","자애"],"12-31":["노송나무","False Cypress","불멸"]};
+  FLOWERS['2-29'] = ['아르메리아', 'Armeria', '배려'];
+
+  const FLOWER_ALIAS = {'크리스마스로즈':'크리스마스 로즈'};
+
+  const ZODIAC = [
+    ['쥐','🐭'],['소','🐮'],['호랑이','🐯'],['토끼','🐰'],['용','🐲'],['뱀','🐍'],
+    ['말','🐴'],['양','🐑'],['원숭이','🐵'],['닭','🐔'],['개','🐶'],['돼지','🐷']
+  ];
+  const STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+  const BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+
+  const SEASONS = {
+    spring:{name:'봄', icon:'🌸', phrase:'봄바람 끝에 피어난 이 꽃처럼'},
+    summer:{name:'여름', icon:'☀️', phrase:'뜨거운 햇살 아래 피어난 이 꽃처럼'},
+    autumn:{name:'가을', icon:'🍂', phrase:'맑고 높은 하늘 아래 피어난 이 꽃처럼'},
+    winter:{name:'겨울', icon:'❄️', phrase:'한겨울 눈 속에서도 꽃을 피우는 이 꽃처럼'}
+  };
+
+  // 사실 확인이 쉬운 대표 한 줄 기록만 수록. 없는 연도는 "소중한 한 해"로 안내.
+  const YEAR_RECORDS = {
+    1919:'3·1 독립운동과 대한민국 임시정부 수립',
+    1929:'세계 대공황 시작',
+    1936:'손기정, 베를린 올림픽 마라톤 금메달',
+    1939:'제2차 세계대전 발발',
+    1945:'광복 — 제2차 세계대전 종전, 유엔 창설',
+    1948:'대한민국 정부 수립, 유엔 세계인권선언 채택',
+    1949:'NATO 창설',
+    1950:'6·25 한국전쟁 발발',
+    1953:'정전협정 조인, DNA 이중나선 구조 발표',
+    1955:'미국 디즈니랜드 개장',
+    1957:'소련, 인류 첫 인공위성 스푸트니크 1호 발사',
+    1958:'미국 NASA 출범',
+    1960:'4·19 혁명',
+    1961:'유리 가가린, 인류 최초 우주 비행',
+    1962:'쿠바 미사일 위기',
+    1963:'마틴 루서 킹, “I Have a Dream” 연설',
+    1968:'마틴 루서 킹·로버트 케네디 암살, 아폴로 8호 달 궤도 비행',
+    1969:'아폴로 11호, 인류 최초 달 착륙',
+    1970:'새마을운동 시작',
+    1972:'7·4 남북공동성명 발표',
+    1975:'베트남전 종전 — 사이공 함락',
+    1979:'박정희 대통령 서거',
+    1980:'5·18 광주 민주화운동',
+    1981:'대한민국, 1988 서울 올림픽 유치 확정',
+    1983:'KBS 이산가족 찾기 생방송',
+    1984:'LA 올림픽 개최',
+    1986:'서울 아시안게임 개최',
+    1987:'6월 민주항쟁',
+    1988:'서울 올림픽 개최',
+    1989:'베를린 장벽 붕괴',
+    1990:'독일 통일',
+    1991:'남북 유엔 동시 가입, 소련 해체',
+    1992:'한중 수교, 바르셀로나 올림픽 개최',
+    1993:'대전 세계박람회(엑스포) 개최',
+    1995:'세계무역기구(WTO) 출범, 광복 50주년',
+    1996:'한국, OECD 가입',
+    1997:'외환위기(IMF 구제금융 신청), 홍콩 반환',
+    1998:'금강산 관광 시작',
+    2000:'6·15 남북 정상회담',
+    2001:'9·11 테러',
+    2002:'한일 월드컵 개최 — 대한민국 4강',
+    2003:'이라크 전쟁 발발',
+    2004:'인도양 대지진 해일',
+    2007:'10·4 남북 정상회담, 애플 아이폰 첫 공개',
+    2008:'베이징 올림픽 개최, 리먼 브러더스 파산',
+    2010:'G20 서울 정상회의 개최',
+    2011:'동일본 대지진',
+    2012:'런던 올림픽 개최, 싸이 “강남스타일” 세계적 열풍',
+    2013:'박근혜 정부 출범, 프란치스코 교황 즉위',
+    2014:'세월호 참사',
+    2015:'파리 기후변화협약 채택',
+    2016:'리우 올림픽 개최, 촛불 집회',
+    2017:'문재인 정부 출범',
+    2018:'평창 동계올림픽 개최, 판문점 남북정상회담',
+    2020:'코로나19 세계적 대유행',
+    2022:'카타르 월드컵 개최 — 대한민국 16강',
+    2024:'파리 올림픽 개최',
+    2026:'밀라노·코르티나 동계올림픽 개최'
+  };
+
+  const FORTUNE_OPEN = {
+    1:'새해 첫눈처럼 맑은 기운이 {to}님 곁에 머무는 해입니다.',
+    2:'봄의 문턱에서 겨우내 힘을 모은 씨앗처럼, {to}님의 차분한 내공이 빛을 보는 해입니다.',
+    3:'봄바람이 얼었던 땅을 깨우듯, {to}님에게 새로운 시작의 기운이 가득 차오르는 해입니다.',
+    4:'꽃잎이 한껏 피어나듯, {to}님의 매력과 재주가 주변에 환히 드러나는 해입니다.',
+    5:'초록이 짙어지는 계절처럼, {to}님이 베푼 따뜻한 마음이 넘치게 돌아오는 해입니다.',
+    6:'한낮의 햇살처럼 밝은 기운이 {to}님의 한 해를 환하게 비추는 해입니다.',
+    7:'뜨거운 여름 별빛 아래, {to}님의 소망이 하나둘 모습을 드러내는 해입니다.',
+    8:'무르익는 곡식처럼, 그동안의 땀과 노력이 알찬 결실로 돌아오는 해입니다.',
+    9:'높고 맑은 가을 하늘처럼, {to}님의 앞날이 시원하게 트이는 해입니다.',
+    10:'단풍이 곱게 물들 듯, {to}님의 하루하루가 풍성한 빛깔로 물드는 해입니다.',
+    11:'겨울을 준비하는 나무처럼, {to}님의 마음이 한층 단단하고 깊어지는 해입니다.',
+    12:'한 해의 끝자락, 겨울에도 꽃을 피우는 크리스마스 로즈처럼 {to}님은 조용히 주변을 밝히는 사람입니다.'
+  };
+  const FORTUNE_MID = '2027년 정미년(丁未年)에는 그동안 묵혀 둔 재주가 세상에 알려지는 기쁜 소식이 먼저 찾아옵니다.';
+  const FORTUNE_CLOSE = [
+    '서두르지 않아도 괜찮습니다. 작은 약속을 하나씩 지켜 가는 자리에서 큰 행운이 자랍니다.',
+    '기회가 찾아오면 한 걸음만 먼저 손을 내밀어 보세요. 겸손한 용기가 좋은 인연을 데려옵니다.',
+    '주변을 살피는 따뜻한 마음이 복을 불러들입니다. 웃는 날이 여느 해보다 많아질 것입니다.'
+  ];
+
+  const THEMES = {
+    vintage:{paper:'#F5EEDB', ink:'#1D1B18', soft:'#4B4337', faint:'#7D705B', accent:'#94321F', accentSoft:'#E7CFAF', leaf:'#55613F', leaf2:'#7C8B5F', petal:'#FFFBF0', rule:'rgba(29,27,24,.34)', vignette:'rgba(120,85,35,.24)', spec1:'rgba(90,65,25,.07)', spec2:'rgba(255,255,255,.4)'},
+    mono:{paper:'#F5F4EF', ink:'#121212', soft:'#444444', faint:'#777777', accent:'#121212', accentSoft:'#DAD8CF', leaf:'#3C3C3C', leaf2:'#6E6E6E', petal:'#FFFFFF', rule:'rgba(18,18,18,.3)', vignette:'rgba(0,0,0,.2)', spec1:'rgba(0,0,0,.05)', spec2:'rgba(255,255,255,.45)'},
+    rose:{paper:'#FBF0EC', ink:'#2B181D', soft:'#5F3F47', faint:'#8C6B73', accent:'#A2264B', accentSoft:'#F0CCD5', leaf:'#5B6B4A', leaf2:'#87966F', petal:'#FFF9F5', rule:'rgba(43,24,29,.3)', vignette:'rgba(140,60,80,.2)', spec1:'rgba(120,40,60,.06)', spec2:'rgba(255,255,255,.5)'}
+  };
+  const THEME_KEYS = ['vintage','mono','rose'];
+  const THEME_LABEL = {vintage:'빈티지 미색', mono:'흑백 클래식', rose:'로즈 스페셜'};
+
+  const BASE_TITLE = '탄생 특종 신보 — 태어난 날 신문 1면 | GACHI 원 LIFE';
+  const DEFAULT_DATA = {v:1, to:'승아', from:'혜숙', b:'12-26', th:'vintage', hl:'', ad:''};
+
+  /* ══════════════ 유틸 ══════════════ */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const pad = n => String(n).padStart(2, '0');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtNum = n => Number(n).toLocaleString('ko-KR');
+
+  function todayParts(){
+    const n = new Date();
+    return {y:n.getFullYear(), m:n.getMonth()+1, d:n.getDate()};
+  }
+  function todayISO(){
+    const t = todayParts();
+    return `${t.y}-${pad(t.m)}-${pad(t.d)}`;
+  }
+  function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function daysInMonth(y, m){
+    if(m === 2) return isLeap(y) ? 29 : 28;
+    return [4,6,9,11].includes(m) ? 30 : 31;
+  }
+  function validDate(y, m, d){
+    return y >= 1900 && m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m);
+  }
+  function parseBirth(b){
+    const p = String(b).split('-').map(Number);
+    if(p.length === 2) return {y:null, m:p[0], d:p[1]};
+    return {y:p[0], m:p[1], d:p[2]};
+  }
+  function computeDaysAlive(y, m, d){
+    const t = todayParts();
+    const ms = Date.UTC(t.y, t.m-1, t.d) - Date.UTC(y, m-1, d);
+    return Math.round(ms / 86400000) + 1;
+  }
+  function nextBirthdayDiff(m, d){
+    const t = todayParts();
+    const todayMs = Date.UTC(t.y, t.m-1, t.d);
+    function targetFor(year){
+      if(m === 2 && d === 29 && !isLeap(year)) return Date.UTC(year, 2, 1);
+      return Date.UTC(year, m-1, d);
+    }
+    let target = targetFor(t.y);
+    if(target < todayMs) target = targetFor(t.y + 1);
+    return Math.round((target - todayMs) / 86400000);
+  }
+  function ddayText(m, d){
+    const diff = nextBirthdayDiff(m, d);
+    return diff === 0 ? '오늘 생일 🎂' : `D-${diff}`;
+  }
+  function hasBatchim(ch){
+    const c = ch.charCodeAt(0);
+    if(c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function vocative(name){
+    const s = String(name || '').trim();
+    if(!s) return '친구';
+    const last = s[s.length - 1];
+    const code = last.charCodeAt(0);
+    if(code >= 0xAC00 && code <= 0xD7A3){
+      return s + (hasBatchim(last) ? '아' : '야');
+    }
+    return s;
+  }
+  function defaultAd(to){
+    return `${vocative(to)}, 태어나 줘서 정말 고마워! 2027년에도 건강하고 행복한 일만 가득하길 응원해.`;
+  }
+  function defaultHeadline(m, d, to){
+    return `[속보] ${m}월 ${d}일의 주인공, ${to}님 탄생!`;
+  }
+  function getFlower(m, d){
+    const key = `${m}-${d}`;
+    const f = FLOWERS[key] || FLOWERS[`${m}-1`] || ['들꽃', 'Wildflower', '행복'];
+    return {name:f[0], eng:f[1], meaning:f[2]};
+  }
+  function displayFlowerName(f){
+    const raw = typeof f === 'string' ? f : f.name;
+    return FLOWER_ALIAS[raw] || raw;
+  }
+  function seasonKey(m){
+    if(m >= 3 && m <= 5) return 'spring';
+    if(m >= 6 && m <= 8) return 'summer';
+    if(m >= 9 && m <= 11) return 'autumn';
+    return 'winter';
+  }
+  function getSeason(m){
+    const k = seasonKey(m);
+    return {key:k, name:SEASONS[k].name, icon:SEASONS[k].icon, phrase:SEASONS[k].phrase};
+  }
+  function getSign(m, d){
+    const md = m * 100 + d;
+    if(md >= 1222 || md <= 119) return {name:'염소자리', icon:'♑'};
+    if(md <= 218) return {name:'물병자리', icon:'♒'};
+    if(md <= 320) return {name:'물고기자리', icon:'♓'};
+    if(md <= 419) return {name:'양자리', icon:'♈'};
+    if(md <= 520) return {name:'황소자리', icon:'♉'};
+    if(md <= 621) return {name:'쌍둥이자리', icon:'♊'};
+    if(md <= 722) return {name:'게자리', icon:'♋'};
+    if(md <= 822) return {name:'사자자리', icon:'♌'};
+    if(md <= 922) return {name:'처녀자리', icon:'♍'};
+    if(md <= 1022) return {name:'천칭자리', icon:'♎'};
+    if(md <= 1122) return {name:'전갈자리', icon:'♏'};
+    return {name:'사수자리', icon:'♐'};
+  }
+  function getZodiac(year){
+    const idx = ((year - 4) % 12 + 12) % 12;
+    return {index:idx, name:ZODIAC[idx][0], emoji:ZODIAC[idx][1], ganji:STEMS[((year-4)%10+10)%10] + BRANCHES[idx] + '년'};
+  }
+  function getYearRecord(year){
+    return Object.prototype.hasOwnProperty.call(YEAR_RECORDS, year) ? YEAR_RECORDS[year] : null;
+  }
+  function getFortune(m, to){
+    const open = (FORTUNE_OPEN[m] || FORTUNE_OPEN[1]).replace('{to}', to);
+    return `${open} ${FORTUNE_MID} ${FORTUNE_CLOSE[(m - 1) % 3]}`;
+  }
+  function buildFlowerArticle(to, y, m, d, flower){
+    const s = getSeason(m);
+    const name = displayFlowerName(flower);
+    const datePhrase = y ? `${y}년 ${m}월 ${d}일` : `${m}월 ${d}일`;
+    return `${datePhrase}의 탄생화는 ${name}(${flower.eng}). 꽃말은 ‘${flower.meaning}’. ${s.phrase}, ${to}님의 한 해도 ${flower.meaning}처럼 오래 빛나기를 바랍니다.`;
+  }
+  function deckText(to, y, m, d){
+    if(y) return `${y}년 ${m}월 ${d}일 — ${to}님이 세상에 첫발을 내디딘 날을 오늘도 온 마음으로 축하합니다.`;
+    return `${to}님이 세상에 처음 이름을 받은 날, 온 마음으로 축하합니다.`;
+  }
+
+  /* ══════════════ 데이터 정규화 / 인코딩 ══════════════ */
+  function normalizeData(raw){
+    if(!raw || typeof raw !== 'object') return null;
+    const to = String(raw.to == null ? '' : raw.to).trim().slice(0, 20);
+    const from = String(raw.from == null ? '' : raw.from).trim().slice(0, 20);
+    if(!to || !from) return null;
+    const b = String(raw.b == null ? '' : raw.b);
+    let y = null;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(b)){
+      const p = b.split('-').map(Number);
+      y = p[0];
+      if(!validDate(p[0], p[1], p[2]) || p[0] < 1900 || p[0] > 2100) return null;
+    } else if(/^\d{2}-\d{2}$/.test(b)){
+      const p = b.split('-').map(Number);
+      if(!(p[0] >= 1 && p[0] <= 12 && p[1] >= 1 && p[1] <= daysInMonth(2024, p[0]))) return null;
+    } else {
+      return null;
+    }
+    const th = THEME_KEYS.includes(raw.th) ? raw.th : 'vintage';
+    const hl = String(raw.hl == null ? '' : raw.hl).trim().slice(0, 60);
+    const ad = String(raw.ad == null ? '' : raw.ad).trim().slice(0, 120);
+    return {v:1, to, from, b, th, hl, ad};
+  }
+  function b64urlEncode(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for(let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+  function b64urlDecode(s){
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while(s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeData(data){
+    return b64urlEncode(JSON.stringify({v:1, to:data.to, from:data.from, b:data.b, th:data.th, hl:data.hl, ad:data.ad}));
+  }
+  function decodeData(token){
+    try{
+      const obj = JSON.parse(b64urlDecode(token));
+      if(!obj || obj.v !== 1) return null;
+      return normalizeData(obj);
+    } catch(e){ return null; }
+  }
+  function readHashData(){
+    const h = location.hash || '';
+    const m = h.match(/^#data=([A-Za-z0-9_-]+)$/);
+    if(!m) return null;
+    return decodeData(m[1]);
+  }
+  function updateHash(data){
+    const token = encodeData(data);
+    try{ history.replaceState(null, '', `#data=${token}`); }
+    catch(e){ location.hash = `data=${token}`; }
+  }
+
+  /* ══════════════ 꽃 일러스트 SVG ══════════════ */
+  function flower5(cx, cy, s, rot, pal){
+    let petals = '';
+    for(let k = 0; k < 5; k++){
+      petals += `<ellipse cx="0" cy="-16" rx="9.5" ry="16" transform="rotate(${k*72})" fill="${pal.petal}" stroke="${pal.ink}" stroke-width="1.8"/>`;
+      petals += `<path d="M0 -29 L0 -11" transform="rotate(${k*72})" stroke="${pal.ink}" stroke-width=".8" opacity=".4"/>`;
+    }
+    let stamens = '';
+    for(let k = 0; k < 6; k++){
+      const a = (k * 60 - 90) * Math.PI / 180;
+      const x = (Math.cos(a) * 13).toFixed(1), y = (Math.sin(a) * 13).toFixed(1);
+      stamens += `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${pal.ink}" stroke-width="1"/><circle cx="${(Math.cos(a)*15).toFixed(1)}" cy="${(Math.sin(a)*15).toFixed(1)}" r="2.1" fill="${pal.accent}"/>`;
+    }
+    return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})">
+      ${petals}
+      <circle cx="0" cy="0" r="7" fill="${pal.accent}" stroke="${pal.ink}" stroke-width="1.2" opacity=".92"/>
+      ${stamens}
+    </g>`;
+  }
+
+  function flowerVariant(name){
+    if(/크리스마스/.test(name)) return 'hellebore';
+    if(/국화|데이지|코스모스|과꽃|해바라기|백일홍|달리아|금잔화|메리골드|거베라|마가렛|마거리트|수레국화|엉겅퀴|쑥부쟁이|개미취|스타티스|아스타|금어초|수박풀|패랭이|로즈캠피언|프리지아|수련|연꽃|파인애플|알로에|선인장|에리카|스노플레이크|마거리트|매발톱|플록스|제비고깔|버베나|앵초|시클라멘|튤립|수선화|아마릴리스|스노드롭|은방울꽃|초롱꽃|나팔꽃|능소화|접시꽃|양귀비|글라디올러스|천일홍|맨드라미|부용|무궁화/.test(name)) return 'daisy';
+    if(/소나무|전나무|측백|삼나무|노송|고사리|양치|갈대|이끼|풀|잎|쑥|세이지|박하|로즈마리|백리향|올리브|버드나무|수양버들|떡갈|느릅|오리나무|플라타너스|마가목|회양목|단풍|대나무|부들|갈풀|보리|아마|목화|은매화|월계수|황새냉이|논냉이|바위취|범의귀|머위|서양톱풀|등골나물|붉나무|개옻나무|채송화|달맞이꽃/.test(name)) return 'leaf';
+    return 'blossom';
+  }
+
+  function flowerSVG(name, pal){
+    const v = flowerVariant(name);
+    const ink = pal.ink, leaf = pal.leaf, leaf2 = pal.leaf2, accent = pal.accent, petal = pal.petal;
+    if(v === 'hellebore'){
+      return `<svg viewBox="0 0 240 150" aria-hidden="true">
+        <ellipse cx="120" cy="140" rx="78" ry="4.5" fill="${ink}" opacity=".10"/>
+        <g stroke="${ink}" stroke-width="1.6" fill="${leaf}">
+          <path d="M118 136 C102 122 80 116 48 119 C62 103 94 100 114 112 Z"/>
+          <path d="M122 136 C138 122 162 116 192 121 C178 103 146 100 126 112 Z"/>
+          <path d="M120 136 C111 118 112 100 119 82 C130 100 130 118 126 136 Z" fill="${leaf2}"/>
+        </g>
+        <g stroke="${ink}" stroke-width="1" fill="none" opacity=".65">
+          <path d="M112 132 C92 122 70 119 56 119"/>
+          <path d="M128 132 C148 122 170 120 184 122"/>
+          <path d="M121 134 C119 114 118 100 119 90"/>
+        </g>
+        <g stroke="${ink}" stroke-width="2.1" fill="none" stroke-linecap="round">
+          <path d="M119 135 C118 112 108 100 94 88"/>
+          <path d="M121 135 C125 110 134 98 148 86"/>
+          <path d="M120 135 C120 108 123 86 122 64"/>
+        </g>
+        ${flower5(92, 80, 0.82, -14, {ink, accent, petal})}
+        ${flower5(150, 78, 0.78, 18, {ink, accent, petal})}
+        ${flower5(122, 56, 0.9, 4, {ink, accent, petal})}
+        <g fill="${ink}" opacity=".4">
+          <circle cx="36" cy="46" r="2"/><circle cx="200" cy="58" r="2"/>
+          <circle cx="60" cy="26" r="1.6"/><circle cx="180" cy="26" r="1.6"/><circle cx="152" cy="38" r="1.4"/>
+        </g>
+      </svg>`;
+    }
+    if(v === 'daisy'){
+      let petals = '';
+      const n = 18;
+      for(let k = 0; k < n; k++){
+        petals += `<ellipse cx="0" cy="-34" rx="7" ry="20" transform="rotate(${k * (360/n)})" fill="${petal}" stroke="${ink}" stroke-width="1.5"/>`;
+      }
+      let seeds = '';
+      for(let r = 0; r < 3; r++){
+        const rr = 3 + r * 4;
+        const cnt = 1 + r * 6;
+        for(let k = 0; k < cnt; k++){
+          const a = (k / cnt) * Math.PI * 2 + r;
+          seeds += `<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="1.4" fill="${ink}" opacity=".65"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 240 150" aria-hidden="true">
+        <ellipse cx="120" cy="141" rx="66" ry="4" fill="${ink}" opacity=".1"/>
+        <g stroke="${ink}" stroke-width="1.5" fill="${leaf}">
+          <path d="M118 139 C106 128 88 124 66 127 C78 114 102 112 118 124 Z"/>
+          <path d="M122 139 C136 128 156 124 176 128 C164 114 140 112 124 124 Z"/>
+        </g>
+        <path d="M120 139 C118 116 122 98 120 78" stroke="${ink}" stroke-width="2.4" fill="none"/>
+        <g transform="translate(120 64)">
+          ${petals}
+          <circle cx="0" cy="0" r="15" fill="${accent}" stroke="${ink}" stroke-width="1.6"/>
+          ${seeds}
+        </g>
+      </svg>`;
+    }
+    if(v === 'leaf'){
+      const stems = [
+        [120,140,118,120,112,100,104,80,98,62,94,48,92,34],
+        [120,140,124,118,132,100,142,84,152,70,164,58,176,50]
+      ];
+      let out = `<ellipse cx="120" cy="142" rx="70" ry="4" fill="${ink}" opacity=".1"/>`;
+      out += `<path d="M120 141 C118 116 110 86 98 60 C94 50 92 40 92 30" stroke="${ink}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+      out += `<path d="M120 141 C124 118 134 96 150 76 C158 66 168 58 178 52" stroke="${ink}" stroke-width="1.9" fill="none" stroke-linecap="round" opacity=".85"/>`;
+      const pts = [
+        [117,124,-32,1],[124,116,32,0],[112,106,-32,1],[124,98,32,0],[106,90,-32,1],
+        [120,80,32,0],[101,72,-32,1],[114,62,32,0],[96,54,-32,1],[108,44,32,0],[93,38,-30,1],
+        [136,104,-30,1],[146,92,32,0],[154,82,-30,1],[164,70,32,0],[170,60,-28,1]
+      ];
+      for(const [x, y, rot, flip] of pts){
+        const tr = flip ? `translate(${x} ${y}) scale(-1 1) rotate(${rot})` : `translate(${x} ${y}) rotate(${rot})`;
+        const fill = flip ? leaf : leaf2;
+        out += `<g transform="${tr}">
+          <ellipse cx="20" cy="0" rx="20" ry="7" fill="${fill}" stroke="${ink}" stroke-width="1.5"/>
+          <path d="M2 0 H38" stroke="${ink}" stroke-width=".9" opacity=".55"/>
+        </g>`;
+      }
+      return `<svg viewBox="0 0 240 150" aria-hidden="true">${out}</svg>`;
+    }
+    // blossom — 가지 위 다섯 송이 꽃
+    return `<svg viewBox="0 0 240 150" aria-hidden="true">
+      <ellipse cx="120" cy="142" rx="72" ry="4" fill="${ink}" opacity=".1"/>
+      <path d="M34 138 C82 124 120 98 152 72 C170 58 190 48 210 42" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M116 104 C130 110 144 114 160 114" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M84 124 C72 114 60 106 46 100" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <g stroke="${ink}" stroke-width="1.4" fill="${leaf}">
+        <ellipse cx="98" cy="112" rx="17" ry="6.5" transform="rotate(-40 98 112)"/>
+        <ellipse cx="150" cy="100" rx="16" ry="6" transform="rotate(22 150 100)"/>
+        <ellipse cx="188" cy="60" rx="15" ry="5.5" transform="rotate(-28 188 60)"/>
+        <ellipse cx="62" cy="112" rx="14" ry="5.5" transform="rotate(28 62 112)" fill="${leaf2}"/>
+      </g>
+      ${flower5(86, 92, 0.62, 0, {ink, accent, petal})}
+      ${flower5(128, 76, 0.56, 22, {ink, accent, petal})}
+      ${flower5(168, 52, 0.68, -8, {ink, accent, petal})}
+      <circle cx="206" cy="42" r="6" fill="${accent}" stroke="${ink}" stroke-width="1.2"/>
+      <circle cx="206" cy="42" r="2.4" fill="${petal}"/>
+    </svg>`;
+  }
+
+  /* ══════════════ DOM 렌더링 ══════════════ */
+  const state = {
+    data: null,
+    view: 'paper',
+    formMode: 'month',
+    formTheme: 'vintage',
+    prevTo: '승아'
+  };
+
+  const el = {};
+  function cacheEls(){
+    ['paperView','studioView','paper','issueNo','issueKind','ddayChip','headline','deck',
+     'flowerArt','flowerName','flowerEng','flowerMeaning','flowerArticle','fortuneTitle','fortuneBody',
+     'recordTitle','recordList','recordNote','adFrom','adQuote','printBtn','pngBtn','makeBtn','printBtn2',
+     'topActionBtn','backToPaperBtn','inTo','inFrom','inMonth','inDay','inFullDate','mdRow','fullRow',
+     'modeMonth','modeYear','inHeadline','inAd','previewBtn','makeLinkBtn','linkBox','linkOutput',
+     'copyLinkBtn','linkStatus','hintBirth','hintDday','dateHint','toast','studioForm','columns'
+    ].forEach(id => { el[id] = document.getElementById(id); });
+  }
+
+  let toastTimer = null;
+  function toast(msg){
+    if(!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.hidden = false;
+    el.toast.style.animation = 'none';
+    void el.toast.offsetWidth;
+    el.toast.style.animation = '';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2600);
+  }
+
+  function renderHeadline(text){
+    const h = el.headline;
+    h.textContent = '';
+    if(/^\[속보\]\s*/.test(text)){
+      const tag = document.createElement('span');
+      tag.className = 'hl-tag';
+      tag.textContent = '[속보]';
+      h.appendChild(tag);
+      h.appendChild(document.createTextNode(' ' + text.replace(/^\[속보\]\s*/, '')));
+    } else {
+      h.textContent = text;
+    }
+  }
+
+  function renderRecord(data, y, m, d){
+    const to = data.to;
+    const season = getSeason(m);
+    const sign = getSign(m, d);
+    const flower = getFlower(m, d);
+    let rows = [];
+    let note = '';
+
+    if(y){
+      const days = computeDaysAlive(y, m, d);
+      const z = getZodiac(y);
+      const rec = getYearRecord(y);
+      rows.push(`<div class="row"><dt>출생</dt><dd>${esc(y)}년 ${m}월 ${d}일</dd></div>`);
+      rows.push(`<div class="row alive"><dt>살아온 날</dt><dd><span class="alive-line">살아온 <strong id="aliveDays" data-days="${days}">${fmtNum(days)}</strong>일째</span></dd></div>`);
+      rows.push(`<div class="row"><dt>띠</dt><dd>${z.emoji} ${esc(z.name)}띠 <span class="sub">(${y}년생 · ${esc(z.ganji)}생)</span></dd></div>`);
+      rows.push(`<div class="row"><dt>탄생 계절</dt><dd>${season.icon} ${season.name}</dd></div>`);
+      rows.push(`<div class="row"><dt>별자리</dt><dd>${sign.icon} ${sign.name}</dd></div>`);
+      if(rec){
+        rows.push(`<div class="row record"><dt>그 해의 한 줄 기록</dt><dd>${y} — ${esc(rec)}</dd></div>`);
+        note = '※ 살아온 날은 태어난 날을 1일째로 세어요. 띠는 출생 연도 기준입니다.';
+      } else {
+        rows.push(`<div class="row record"><dt>그 해의 한 줄 기록</dt><dd>소중한 한 해</dd></div>`);
+        note = `※ ${y}년의 상세 기록은 본보에 남아 있지 않지만, ${esc(to)}님에게는 세상 어느 해보다 소중한 한 해였습니다.`;
+      }
+    } else {
+      rows.push(`<div class="row"><dt>탄생일</dt><dd>${m}월 ${d}일</dd></div>`);
+      rows.push(`<div class="row"><dt>탄생 계절</dt><dd>${season.icon} ${season.name}</dd></div>`);
+      rows.push(`<div class="row"><dt>별자리</dt><dd>${sign.icon} ${sign.name}</dd></div>`);
+      rows.push(`<div class="row"><dt>탄생화</dt><dd>${esc(displayFlowerName(flower))}</dd></div>`);
+      rows.push(`<div class="row"><dt>다음 생일</dt><dd>${ddayText(m, d)}</dd></div>`);
+      note = '※ 출생 연도를 함께 넣으면 살아온 날수·띠·그 해의 대표 기억까지 신문에 실립니다.';
+    }
+    el.recordTitle.textContent = `${to}님 인생 기록`;
+    el.recordList.innerHTML = rows.join('');
+    el.recordNote.textContent = note;
+  }
+
+  function applyData(data){
+    state.data = data;
+    document.body.dataset.theme = data.th;
+
+    const {y, m, d} = parseBirth(data.b);
+    const flower = getFlower(m, d);
+    const pal = THEMES[data.th];
+
+    el.issueNo.textContent = `제${pad(m)}${pad(d)}호`;
+    el.issueKind.textContent = `${m}월 ${d}일 특별판`;
+    el.ddayChip.textContent = `다음 생일 · ${ddayText(m, d)}`;
+
+    const headline = data.hl || defaultHeadline(m, d, data.to);
+    renderHeadline(headline);
+    el.deck.textContent = deckText(data.to, y, m, d);
+
+    el.flowerArt.innerHTML = flowerSVG(flower.name, pal);
+    el.flowerName.textContent = displayFlowerName(flower);
+    el.flowerEng.textContent = flower.eng;
+    el.flowerMeaning.textContent = flower.meaning;
+    el.flowerArticle.textContent = buildFlowerArticle(data.to, y, m, d, flower);
+
+    el.fortuneTitle.textContent = '2027 정미년 특별 운세 사설';
+    el.fortuneBody.textContent = getFortune(m, data.to);
+
+    renderRecord(data, y, m, d);
+
+    const adText = data.ad || defaultAd(data.to);
+    el.adFrom.textContent = `From. ${data.from}`;
+    el.adQuote.textContent = `“${adText}”`;
+
+    document.title = data.to === '승아' && data.b === '12-26' && data.th === 'vintage' && !data.hl
+      ? BASE_TITLE
+      : `${data.to}님의 태어난 날 신문 1면 | 탄생 특종 신보`;
+
+    syncFormFromData(data);
+  }
+
+  /* ══════════════ 스튜디오 폼 ══════════════ */
+  function populateDays(m, keep){
+    const max = (m === 2) ? 29 : ([4,6,9,11].includes(m) ? 30 : 31);
+    const prev = keep != null ? Number(keep) : Number(el.inDay.value || 1);
+    let html = '';
+    for(let day = 1; day <= max; day++){
+      html += `<option value="${day}"${day === prev ? ' selected' : ''}>${day}</option>`;
+    }
+    el.inDay.innerHTML = html;
+    if(prev > max) el.inDay.value = String(max);
+  }
+
+  function setMode(mode){
+    state.formMode = mode;
+    const isMonth = mode === 'month';
+    el.mdRow.hidden = !isMonth;
+    el.fullRow.hidden = isMonth;
+    el.modeMonth.classList.toggle('is-on', isMonth);
+    el.modeMonth.setAttribute('aria-pressed', String(isMonth));
+    el.modeYear.classList.toggle('is-on', !isMonth);
+    el.modeYear.setAttribute('aria-pressed', String(!isMonth));
+    if(!isMonth && !el.inFullDate.value){
+      el.inFullDate.value = '1995-12-26';
+    }
+  }
+
+  function selectTheme(th){
+    state.formTheme = th;
+    document.querySelectorAll('.theme-opt').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeOpt === th));
+    });
+  }
+
+  function updateDateHint(){
+    if(state.formMode === 'year'){
+      el.hintBirth.textContent = '연도 포함 입력';
+      el.hintDday.textContent = '자동 계산';
+      return;
+    }
+    const m = Number(el.inMonth.value), d = Number(el.inDay.value);
+    el.hintBirth.textContent = `${m}월 ${d}일생`;
+    el.hintDday.textContent = ddayText(m, d);
+  }
+
+  function updateAutoHeadlineHint(){
+    const m = state.formMode === 'year' ? parseBirth(el.inFullDate.value || '1995-12-26').m : Number(el.inMonth.value);
+    const d = state.formMode === 'year' ? parseBirth(el.inFullDate.value || '1995-12-26').d : Number(el.inDay.value);
+    const to = el.inTo.value.trim() || '승아';
+    el.inHeadline.placeholder = defaultHeadline(m || 12, d || 26, to);
+  }
+
+  function syncFormFromData(data){
+    const {y, m, d} = parseBirth(data.b);
+    el.inTo.value = data.to;
+    el.inFrom.value = data.from;
+    state.prevTo = data.to;
+    if(y){
+      setMode('year');
+      el.inFullDate.value = data.b;
+    } else {
+      setMode('month');
+      el.inMonth.value = String(m);
+      populateDays(m, d);
+      el.inDay.value = String(d);
+    }
+    selectTheme(data.th);
+    el.inHeadline.value = data.hl || '';
+    el.inAd.value = data.ad || defaultAd(data.to);
+    updateDateHint();
+    updateAutoHeadlineHint();
+  }
+
+  function readForm(){
+    const to = el.inTo.value.trim();
+    const from = el.inFrom.value.trim();
+    if(!to){ toast('받는 분 이름을 적어 주세요'); el.inTo.focus(); return null; }
+    if(!from){ toast('보내는 분 이름을 적어 주세요'); el.inFrom.focus(); return null; }
+
+    let b, y = null, m, d;
+    if(state.formMode === 'year'){
+      const v = el.inFullDate.value;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ toast('생년월일을 골라 주세요'); el.inFullDate.focus(); return null; }
+      const p = v.split('-').map(Number);
+      y = p[0]; m = p[1]; d = p[2];
+      if(!validDate(y, m, d) || y < 1900){ toast('생년월일을 다시 확인해 주세요'); el.inFullDate.focus(); return null; }
+      const t = todayParts();
+      if(Date.UTC(y, m-1, d) > Date.UTC(t.y, t.m-1, t.d)){ toast('생년월일이 오늘보다 뒤일 수 없어요'); el.inFullDate.focus(); return null; }
+      b = `${y}-${pad(m)}-${pad(d)}`;
+    } else {
+      m = Number(el.inMonth.value);
+      d = Number(el.inDay.value);
+      b = `${pad(m)}-${pad(d)}`;
+    }
+    const hl = el.inHeadline.value.trim().slice(0, 60);
+    const ad = (el.inAd.value.trim() || defaultAd(to)).slice(0, 120);
+    return normalizeData({v:1, to, from, b, th:state.formTheme, hl, ad});
+  }
+
+  function showView(view, opts){
+    opts = opts || {};
+    state.view = view;
+    document.body.dataset.view = view;
+    const isPaper = view === 'paper';
+    el.paperView.hidden = !isPaper;
+    el.studioView.hidden = isPaper;
+    el.topActionBtn.textContent = isPaper ? '제작자 스튜디오 →' : '← 1면 미리보기';
+    if(isPaper){
+      if(!opts.keepTheme) document.body.dataset.theme = state.data.th;
+    } else {
+      document.body.dataset.theme = state.formTheme;
+      updateDateHint();
+      updateAutoHeadlineHint();
+    }
+    if(!opts.noScroll) window.scrollTo(0, 0);
+  }
+
+  function previewFromForm(){
+    const data = readForm();
+    if(!data) return null;
+    applyData(data);
+    updateHash(data);
+    showView('paper', {keepTheme:true});
+    toast('👀 1면 미리보기를 열었어요');
+    return data;
+  }
+
+  async function copyText(text){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch(e){ /* fall through */ }
+    try{
+      el.linkOutput.focus();
+      el.linkOutput.select();
+      el.linkOutput.setSelectionRange(0, text.length);
+      return document.execCommand('copy');
+    } catch(e){ return false; }
+  }
+
+  function makeLink(){
+    const data = readForm();
+    if(!data) return null;
+    applyData(data);
+    const token = encodeData(data);
+    const base = location.href.split('#')[0];
+    const url = `${base}#data=${token}`;
+    try{ history.replaceState(null, '', `#data=${token}`); } catch(e){}
+    el.linkOutput.value = url;
+    el.linkBox.hidden = false;
+    el.linkStatus.textContent = '링크 만드는 중…';
+    copyText(url).then(ok => {
+      el.linkStatus.textContent = ok ? '✅ 클립보드에 복사됨 — 카톡·문자에 붙여 넣으세요' : '아래 링크를 길게 눌러 복사하세요';
+      if(!ok){ el.linkOutput.focus(); el.linkOutput.select(); }
+    });
+    try{ el.linkBox.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e){}
+    return url;
+  }
+
+  function doPrint(){
+    const data = readForm();
+    if(data){ applyData(data); }
+    try{ window.print(); } catch(e){}
+  }
+
+  /* ══════════════ PNG (1080×1350) 캔버스 렌더링 ══════════════ */
+  const SVGNS = ['http', '://www.w3.org/2000/svg'].join('');
+  const FONT_SERIF = '"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",Georgia,serif';
+
+  function hashCode(str){
+    let h = 2166136261;
+    for(let i = 0; i < str.length; i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function svgToImage(svg){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('svg load failed'));
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="${SVGNS}" `));
+    });
+  }
+  function wrapLines(ctx, text, maxWidth){
+    const paras = String(text).split('\n');
+    const lines = [];
+    for(const para of paras){
+      const words = para.split(' ');
+      let line = '';
+      for(const w of words){
+        if(w === ''){ continue; }
+        const test = line ? line + ' ' + w : w;
+        if(ctx.measureText(test).width <= maxWidth){
+          line = test;
+        } else {
+          if(line){ lines.push(line); line = ''; }
+          if(ctx.measureText(w).width <= maxWidth){
+            line = w;
+          } else {
+            let chunk = '';
+            for(const ch of w){
+              if(chunk && ctx.measureText(chunk + ch).width > maxWidth){
+                lines.push(chunk); chunk = ch;
+              } else {
+                chunk += ch;
+              }
+            }
+            line = chunk;
+          }
+        }
+      }
+      lines.push(line);
+    }
+    return lines;
+  }
+  function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, align){
+    const lines = wrapLines(ctx, text, maxWidth);
+    ctx.textAlign = align || 'left';
+    for(let i = 0; i < lines.length; i++){
+      ctx.fillText(lines[i], x, y + i * lineHeight);
+    }
+    return {lines, bottom: y + (lines.length - 1) * lineHeight};
+  }
+  function fitFont(ctx, weight, text, maxWidth, startSize, minSize, family){
+    let size = startSize;
+    while(size > minSize){
+      ctx.font = `${weight} ${size}px ${family || FONT_SERIF}`;
+      if(ctx.measureText(text).width <= maxWidth) break;
+      size -= 2;
+    }
+    ctx.font = `${weight} ${size}px ${family || FONT_SERIF}`;
+    return size;
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  async function buildCardCanvas(data){
+    data = data || state.data;
+    if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; } catch(e){} }
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const pal = THEMES[data.th] || THEMES.vintage;
+    const {y, m, d} = parseBirth(data.b);
+    const flower = getFlower(m, d);
+    const season = getSeason(m);
+    const sign = getSign(m, d);
+    const headline = data.hl || defaultHeadline(m, d, data.to);
+    const adText = data.ad || defaultAd(data.to);
+    const L = 74, R = 1006, CW = R - L;
+
+    // 1) 종이 바탕
+    ctx.fillStyle = pal.paper;
+    ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(W/2, H*0.52, 220, W/2, H*0.52, 860);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(0.7, 'rgba(0,0,0,0)');
+    g.addColorStop(1, pal.vignette);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    // 종이 결
+    const rnd = mulberry32(hashCode(data.to + '|' + data.b + '|' + data.th));
+    for(let i = 0; i < 700; i++){
+      const x = rnd() * W, yy = rnd() * H, r = 0.5 + rnd() * 1.3;
+      ctx.fillStyle = rnd() < 0.5 ? pal.spec1 : pal.spec2;
+      ctx.beginPath(); ctx.arc(x, yy, r, 0, Math.PI * 2); ctx.fill();
+    }
+    // 2) 이중 테두리
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 5;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(42, 42, W - 84, H - 84);
+
+    // 3) 지면 정보
+    ctx.fillStyle = pal.ink;
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 21px ${FONT_SERIF}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(`제${pad(m)}${pad(d)}호`, L, 84);
+    ctx.textAlign = 'center';
+    ctx.fillText(`${m}월 ${d}일 특별판`, W / 2, 84);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = pal.soft;
+    ctx.fillText(`다음 생일 · ${ddayText(m, d)}`, R, 84);
+    ctx.fillStyle = pal.ink;
+    ctx.fillRect(L - 4, 99, CW + 8, 3);
+    ctx.fillRect(L - 4, 106, CW + 8, 1);
+
+    // 4) 마스트헤드
+    ctx.textAlign = 'center';
+    ctx.fillStyle = pal.ink;
+    ctx.font = `900 88px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '5px';
+    ctx.fillText('탄생 특종 신보', W / 2 + 3, 196);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.fillStyle = pal.soft;
+    ctx.font = `600 20px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '7px';
+    ctx.fillText('SPECIAL BIRTH EDITION', W / 2 + 3, 234);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    // 좌우 창간 표기
+    ctx.fillStyle = pal.soft;
+    ctx.font = `700 18px ${FONT_SERIF}`;
+    ctx.textAlign = 'left';
+    ctx.fillText('창간 특집', L, 188);
+    ctx.textAlign = 'right';
+    ctx.fillText('발행 사랑신문사', R, 188);
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, 197); ctx.lineTo(L + 82, 197); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(R - 126, 197); ctx.lineTo(R, 197); ctx.stroke();
+    // 굵은 가로줄
+    ctx.fillStyle = pal.ink;
+    ctx.fillRect(L - 4, 252, CW + 8, 2.6);
+    ctx.fillRect(L - 4, 260, CW + 8, 1);
+
+    // 5) 헤드라인
+    ctx.textAlign = 'center';
+    ctx.fillStyle = pal.accent;
+    ctx.font = `700 19px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.fillText('— 오늘의 특종 · 호외 —', W / 2, 294);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    let hSize = 56;
+    let hLines = [];
+    const hMaxW = 900, hMaxLines = 2;
+    for(hSize = 56; hSize >= 38; hSize -= 3){
+      ctx.font = `900 ${hSize}px ${FONT_SERIF}`;
+      hLines = wrapLines(ctx, headline, hMaxW);
+      if(hLines.length <= hMaxLines) break;
+    }
+    const hLineH = Math.round(hSize * 1.22);
+    let hy = 294 + 46 + hSize;
+    ctx.fillStyle = pal.ink;
+    ctx.font = `900 ${hSize}px ${FONT_SERIF}`;
+    for(let i = 0; i < hLines.length; i++){
+      // [속보] 부분은 강조색
+      if(i === 0 && hLines[0].startsWith('[속보]')){
+        const rest = hLines[0].slice(4);
+        const full = ctx.measureText(hLines[0]).width;
+        const tagW = ctx.measureText('[속보]').width;
+        const sx = W / 2 - full / 2;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = pal.accent;
+        ctx.fillText('[속보]', sx, hy);
+        ctx.fillStyle = pal.ink;
+        ctx.fillText(rest, sx + tagW, hy);
+      } else {
+        ctx.textAlign = 'center';
+        ctx.fillText(hLines[i], W / 2, hy);
+      }
+      hy += hLineH;
+    }
+    // 헤드라인 아래 장식선
+    const hBottom = hy - hLineH + 14;
+    ctx.fillStyle = pal.accent;
+    ctx.fillRect(W / 2 - 70, hBottom, 140, 2);
+    ctx.fillRect(W / 2 - 42, hBottom + 5, 84, 1);
+
+    // 6) 부제(deck)
+    ctx.fillStyle = pal.soft;
+    ctx.font = `500 25px ${FONT_SERIF}`;
+    const deckRes = drawWrapped(ctx, deckText(data.to, y, m, d), W / 2, hBottom + 40, 860, 35, 'center');
+    const colTop = Math.round(deckRes.bottom + 30);
+    const colBottom = 1034;
+    ctx.fillStyle = pal.ink;
+    ctx.fillRect(L - 4, colTop - 14, CW + 8, 1.4);
+
+    // 7) 3단 기사
+    const colW = CW / 3;
+    const padX = 14;
+    const textX = [L + padX, L + colW + padX, L + colW * 2 + padX];
+    const textW = colW - padX * 2;
+    // 단 구분선
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = 1.2;
+    for(let i = 1; i < 3; i++){
+      ctx.beginPath();
+      ctx.moveTo(L + colW * i, colTop + 4);
+      ctx.lineTo(L + colW * i, colBottom - 6);
+      ctx.stroke();
+    }
+
+    // 7-1) 탄생화 단
+    ctx.textAlign = 'left';
+    ctx.fillStyle = pal.accent;
+    ctx.font = `700 16px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
+    ctx.fillText('1면 톱 · 탄생화', textX[0], colTop + 12);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    const artW = 250, artH = Math.round(artW * 150 / 240);
+    const artX = L + (colW - artW) / 2;
+    const artY = colTop + 24;
+    try{
+      const img = await svgToImage(flowerSVG(flower.name, pal));
+      ctx.drawImage(img, artX, artY, artW, artH);
+    } catch(e){ /* 일러스트 실패해도 카드는 계속 */ }
+
+    let fy = artY + artH + 30;
+    ctx.fillStyle = pal.ink;
+    ctx.font = `900 27px ${FONT_SERIF}`;
+    ctx.fillText('탄생화 & 꽃말', textX[0], fy);
+    fy += 44;
+    ctx.fillStyle = pal.accent;
+    let fNameSize = 31;
+    const fName = displayFlowerName(flower);
+    ctx.font = `900 ${fNameSize}px ${FONT_SERIF}`;
+    if(ctx.measureText(fName).width > textW){
+      fNameSize = Math.max(20, Math.floor(fNameSize * textW / ctx.measureText(fName).width));
+      ctx.font = `900 ${fNameSize}px ${FONT_SERIF}`;
+    }
+    ctx.fillText(fName, textX[0], fy);
+    fy += 26;
+    ctx.fillStyle = pal.faint;
+    ctx.font = `italic 500 17px ${FONT_SERIF}`;
+    ctx.fillText(flower.eng, textX[0], fy);
+    fy += 34;
+    ctx.fillStyle = pal.soft;
+    ctx.font = `600 21px ${FONT_SERIF}`;
+    const meanLabel = '꽃말 · ';
+    ctx.fillText(meanLabel, textX[0], fy);
+    const meanX = textX[0] + ctx.measureText(meanLabel).width;
+    ctx.fillStyle = pal.ink;
+    ctx.font = `800 24px ${FONT_SERIF}`;
+    ctx.fillText(flower.meaning, meanX, fy);
+    fy += 32;
+    ctx.fillStyle = pal.soft;
+    const fArticle = buildFlowerArticle(data.to, y, m, d, flower);
+    // 남은 단 높이에 맞게 본문 크기를 자동 조절
+    let fSize = 17, fLineH = 27;
+    let fLines = [];
+    for(;;){
+      ctx.font = `500 ${fSize}px ${FONT_SERIF}`;
+      fLines = wrapLines(ctx, fArticle, textW);
+      if(fy + (fLines.length - 1) * fLineH <= colBottom - 4 || fSize <= 13.5) break;
+      fSize -= 0.5; fLineH = Math.round(fSize * 1.58);
+    }
+    ctx.textAlign = 'left';
+    for(let i = 0; i < fLines.length; i++) ctx.fillText(fLines[i], textX[0], fy + i * fLineH);
+
+    // 7-2) 운세 사설 단
+    ctx.fillStyle = pal.accent;
+    ctx.font = `700 16px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
+    ctx.fillText('특집 사설 · 2027 정미년', textX[1], colTop + 12);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    let ty = colTop + 50;
+    ctx.fillStyle = pal.ink;
+    ctx.font = `900 26px ${FONT_SERIF}`;
+    const titleLines = wrapLines(ctx, '2027 정미년 특별 운세 사설', textW);
+    for(const ln of titleLines){ ctx.fillText(ln, textX[1], ty); ty += 33; }
+    ty += 8;
+    ctx.fillStyle = pal.soft;
+    ctx.font = `500 17.5px ${FONT_SERIF}`;
+    const fortuneRes = drawWrapped(ctx, getFortune(m, data.to), textX[1], ty, textW, 27.5, 'left');
+    ctx.fillStyle = pal.faint;
+    ctx.font = `500 14px ${FONT_SERIF}`;
+    ctx.fillText('※ 재미·응원용 운세입니다', textX[1], Math.max(fortuneRes.bottom + 30, colBottom - 10));
+
+    // 7-3) 인생 기록 단
+    ctx.fillStyle = pal.accent;
+    ctx.font = `700 16px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
+    ctx.fillText('호적초본 · 인생 기록', textX[2], colTop + 12);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    let ry = colTop + 48;
+    ctx.fillStyle = pal.ink;
+    ctx.font = `900 26px ${FONT_SERIF}`;
+    ctx.fillText(`${data.to}님 인생 기록`, textX[2], ry);
+    ry += 10;
+    const rows = [];
+    if(y){
+      const days = computeDaysAlive(y, m, d);
+      const z = getZodiac(y);
+      const rec = getYearRecord(y);
+      rows.push({label:'출생', value:`${y}년 ${m}월 ${d}일`});
+      rows.push({label:'살아온 날', value:`살아온 ${fmtNum(days)}일째`, alive:true});
+      rows.push({label:'띠', value:`${z.emoji} ${z.name}띠 (${y}년생 · ${z.ganji}생)`});
+      rows.push({label:'탄생 계절', value:`${season.icon} ${season.name}`});
+      rows.push({label:'별자리', value:`${sign.icon} ${sign.name}`});
+      rows.push({label:'그 해의 한 줄 기록', value: rec ? `${y} — ${rec}` : '소중한 한 해', small:true});
+    } else {
+      rows.push({label:'탄생일', value:`${m}월 ${d}일`});
+      rows.push({label:'탄생 계절', value:`${season.icon} ${season.name}`});
+      rows.push({label:'별자리', value:`${sign.icon} ${sign.name}`});
+      rows.push({label:'탄생화', value: displayFlowerName(flower)});
+      rows.push({label:'다음 생일', value: ddayText(m, d)});
+    }
+    for(const row of rows){
+      ry += 5;
+      ctx.strokeStyle = pal.rule;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(textX[2], ry); ctx.lineTo(textX[2] + textW, ry); ctx.stroke();
+      ry += 18;
+      ctx.fillStyle = pal.faint;
+      ctx.font = `600 13.5px ${FONT_SERIF}`;
+      ctx.fillText(row.label, textX[2], ry);
+      ry += row.small ? 20 : 23;
+      if(row.alive){
+        ctx.fillStyle = pal.accent;
+        ctx.font = `900 23px ${FONT_SERIF}`;
+      } else if(row.small){
+        ctx.fillStyle = pal.ink;
+        ctx.font = `700 15px ${FONT_SERIF}`;
+      } else {
+        ctx.fillStyle = pal.ink;
+        ctx.font = `800 21px ${FONT_SERIF}`;
+      }
+      if(row.small){
+        const r = drawWrapped(ctx, row.value, textX[2], ry, textW, 18.5, 'left');
+        ry = Math.round(r.bottom + 1);
+      } else {
+        let fs = row.alive ? 23 : 21;
+        while(fs > 15 && ctx.measureText(row.value).width > textW){
+          fs -= 1; ctx.font = `800 ${fs}px ${FONT_SERIF}`;
+        }
+        ctx.fillText(row.value, textX[2], ry);
+        ry += 2;
+      }
+    }
+    ctx.fillStyle = pal.faint;
+    ctx.font = `500 13.5px ${FONT_SERIF}`;
+    drawWrapped(ctx, y ? '※ 살아온 날은 태어난 날을 1일째로 세어요.' : '※ 연도를 넣으면 살아온 날수와 띠가 함께 실립니다.', textX[2], ry + 20, textW, 19, 'left');
+
+    // 8) 이중 구분선
+    ctx.fillStyle = pal.ink;
+    ctx.fillRect(L - 4, colBottom + 8, CW + 8, 2.4);
+    ctx.fillRect(L - 4, colBottom + 15, CW + 8, 1);
+
+    // 9) 전면 축하 광고 박스
+    const adTop = colBottom + 30, adBottom = 1268, adLeft = L - 4, adRight = R + 4;
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(adLeft, adTop, adRight - adLeft, adBottom - adTop);
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(adLeft + 9, adTop + 9, adRight - adLeft - 18, adBottom - adTop - 18);
+    ctx.fillStyle = pal.paper;
+    ctx.fillRect(W / 2 - 92, adTop - 12, 184, 24);
+    ctx.fillStyle = pal.accent;
+    ctx.font = `800 16px ${FONT_SERIF}`;
+    ctx.textAlign = 'center';
+    if('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+    ctx.fillText('전면 축하 광고', W / 2, adTop + 6);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    ctx.fillStyle = pal.soft;
+    ctx.font = `800 26px ${FONT_SERIF}`;
+    ctx.fillText(`From. ${data.from}`, W / 2, adTop + 52);
+
+    // 광고 문구: 박스 안에 맞게 자동 축소
+    let qSize = 33, qLineH = 44, qLines = [];
+    const qMaxW = 820;
+    for(qSize = 33; qSize >= 20; qSize -= 2){
+      qLineH = Math.round(qSize * 1.36);
+      ctx.font = `800 ${qSize}px ${FONT_SERIF}`;
+      qLines = wrapLines(ctx, `“${adText}”`, qMaxW);
+      if(qLines.length * qLineH <= 100) break;
+    }
+    const qStartY = adTop + 52 + 24 + qSize;
+    ctx.fillStyle = pal.ink;
+    ctx.font = `800 ${qSize}px ${FONT_SERIF}`;
+    ctx.textAlign = 'center';
+    for(let i = 0; i < qLines.length; i++){
+      ctx.fillText(qLines[i], W / 2, qStartY + i * qLineH);
+    }
+    ctx.fillStyle = pal.faint;
+    ctx.font = `500 15px ${FONT_SERIF}`;
+    if('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+    ctx.fillText('— 본 신문은 사랑으로 발행되었습니다 —', W / 2, adBottom - 18);
+    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    // 10) 지면 하단
+    ctx.fillStyle = pal.faint;
+    ctx.font = `500 14.5px ${FONT_SERIF}`;
+    ctx.fillText('재미·응원용 운세 · 입력한 내용은 서버에 저장되지 않고 링크 안에만 담깁니다 · GACHI 원 LIFE', W / 2, 1294);
+
+    return canvas;
+  }
+
+  async function downloadPNG(){
+    const btn = el.pngBtn;
+    if(btn){ btn.disabled = true; }
+    try{
+      const canvas = await buildCardCanvas(state.data);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if(!blob) throw new Error('no blob');
+      const url = URL.createObjectURL(blob);
+      const {m, d} = parseBirth(state.data.b);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `탄생특종신보_${state.data.to}_${pad(m)}${pad(d)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast('🖼️ 1080×1350 PNG 카드를 저장했어요');
+    } catch(e){
+      toast('PNG 저장에 실패했어요. 다시 한 번 눌러 주세요');
+    } finally {
+      if(btn){ btn.disabled = false; }
+    }
+  }
+
+  /* ══════════════ 이벤트 연결 ══════════════ */
+  function bindEvents(){
+    el.makeBtn.addEventListener('click', () => {
+      state.formTheme = state.data.th;
+      selectTheme(state.formTheme);
+      updateDateHint();
+      updateAutoHeadlineHint();
+      showView('studio');
+    });
+    el.topActionBtn.addEventListener('click', () => {
+      if(state.view === 'paper'){
+        state.formTheme = state.data.th;
+        selectTheme(state.formTheme);
+        showView('studio');
+      } else {
+        previewFromForm();
+      }
+    });
+    el.backToPaperBtn.addEventListener('click', () => {
+      showView('paper');
+    });
+
+    el.modeMonth.addEventListener('click', () => { setMode('month'); updateDateHint(); updateAutoHeadlineHint(); });
+    el.modeYear.addEventListener('click', () => { setMode('year'); updateDateHint(); updateAutoHeadlineHint(); });
+    el.inMonth.addEventListener('change', () => { populateDays(Number(el.inMonth.value)); updateDateHint(); updateAutoHeadlineHint(); });
+    el.inDay.addEventListener('change', () => { updateDateHint(); updateAutoHeadlineHint(); });
+    el.inFullDate.addEventListener('change', () => { updateAutoHeadlineHint(); });
+    el.inTo.addEventListener('input', () => {
+      const to = el.inTo.value.trim();
+      if(to && el.inAd.value.trim() === defaultAd(state.prevTo)){
+        el.inAd.value = defaultAd(to);
+      }
+      updateAutoHeadlineHint();
+      if(to) state.prevTo = to;
+    });
+
+    document.querySelectorAll('.theme-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectTheme(btn.dataset.themeOpt);
+        document.body.dataset.theme = state.formTheme;
+      });
+    });
+
+    el.previewBtn.addEventListener('click', previewFromForm);
+    el.makeLinkBtn.addEventListener('click', makeLink);
+    el.copyLinkBtn.addEventListener('click', () => {
+      copyText(el.linkOutput.value).then(ok => {
+        el.linkStatus.textContent = ok ? '✅ 클립보드에 복사됨' : '링크를 길게 눌러 복사하세요';
+        toast(ok ? '🔗 전용 링크를 복사했어요' : '🔗 링크를 선택했어요 — 길게 눌러 복사하세요');
+      });
+    });
+    el.printBtn.addEventListener('click', doPrint);
+    el.printBtn2.addEventListener('click', doPrint);
+    el.pngBtn.addEventListener('click', downloadPNG);
+
+    window.addEventListener('hashchange', () => {
+      const d = readHashData();
+      if(d){
+        applyData(d);
+        showView('paper', {keepTheme:true, noScroll:true});
+      }
+    });
+  }
+
+  /* ══════════════ 시작 ══════════════ */
+  function init(){
+    cacheEls();
+    el.inFullDate.max = todayISO();
+    populateDays(12, 26);
+    bindEvents();
+
+    const fromHash = readHashData();
+    const initial = fromHash || normalizeData(DEFAULT_DATA);
+    state.formTheme = initial.th;
+    applyData(initial);
+    showView('paper', {keepTheme:true, noScroll:true});
+    if(fromHash){ document.title = `${initial.to}님의 태어난 날 신문 1면 | 탄생 특종 신보`; }
+  }
+
+  window.__birthpaper = {
+    getState(){
+      return {view: state.view, data: Object.assign({}, state.data), hash: location.hash, today: todayISO(), themeAttr: document.body.dataset.theme};
+    },
+    applyData(d){
+      const n = normalizeData(d);
+      if(!n) return null;
+      applyData(n);
+      return Object.assign({}, state.data);
+    },
+    previewFromForm, makeLink,
+    encodeData, decodeData,
+    computeDaysAlive, nextBirthdayDiff,
+    getFlower, getSeason, getSign, getZodiac, getYearRecord, getFortune, getYearRecord,
+    buildCardCanvas,
+    encode: encodeData
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
